@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0A131F">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>ИИС-3 Пульт v11</title>
+  <title>ИИС-3 Пульт v12</title>
   <style>
     :root {
       --bg-main: #0A131F;
@@ -115,7 +115,6 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.1s ease, border-color 0.15s ease;
     }
 
     .btn-icon:active {
@@ -138,16 +137,10 @@
 
     .tab-pane {
       display: none;
-      animation: fadeIn 0.2s ease;
     }
 
     .tab-pane.active {
       display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .card {
@@ -232,7 +225,7 @@
       border: 1px solid var(--border);
     }
 
-    .alloc-seg { height: 100%; transition: width 0.4s ease; }
+    .alloc-seg { height: 100%; }
     .seg-bond { background: var(--accent); }
     .seg-stock { background: var(--purple); }
     .seg-cash { background: var(--amber); }
@@ -355,7 +348,6 @@
       height: 100%;
       background: linear-gradient(90deg, var(--accent-2), var(--accent));
       border-radius: 999px;
-      transition: width 0.5s ease;
     }
 
     textarea.json-input {
@@ -780,29 +772,49 @@
     function parseRub(str) {
       if (typeof str === "number") return str;
       if (!str || typeof str !== "string") return 0;
-      var cleaned = str.replace(/\s+/g, "").replace(",", ".").replace(/[^\d.-]/g, "");
-      var num = parseFloat(cleaned);
+      var cleaned = str.split(" ").join("").split(",").join(".");
+      var out = "";
+      for (var i = 0; i < cleaned.length; i++) {
+        var ch = cleaned[i];
+        if ((ch >= "0" && ch <= "9") || ch === "." || ch === "-") {
+          out += ch;
+        }
+      }
+      var num = parseFloat(out);
       return isNaN(num) ? 0 : num;
     }
 
     function formatRub(num) {
-      return num.toLocaleString("ru-RU", { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " ₽";
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
     }
 
     function switchTab(tabId) {
-      document.querySelectorAll(".tab-pane").forEach(function(el) { el.classList.remove("active"); });
-      document.querySelectorAll(".nav-item").forEach(function(el) {
-        el.classList.toggle("active", el.getAttribute("data-tab") === tabId);
-      });
+      var panes = document.querySelectorAll(".tab-pane");
+      for (var i = 0; i < panes.length; i++) {
+        panes[i].classList.remove("active");
+      }
+      var navs = document.querySelectorAll(".nav-item");
+      for (var j = 0; j < navs.length; j++) {
+        if (navs[j].getAttribute("data-tab") === tabId) {
+          navs[j].classList.add("active");
+        } else {
+          navs[j].classList.remove("active");
+        }
+      }
       var target = document.getElementById("tab-" + tabId);
       if (target) target.classList.add("active");
     }
 
     function setPosFilter(filter) {
       currentFilter = filter;
-      document.querySelectorAll("#accountChips .chip").forEach(function(c) {
-        c.classList.toggle("active", c.getAttribute("data-filter") === filter);
-      });
+      var chips = document.querySelectorAll("#accountChips .chip");
+      for (var i = 0; i < chips.length; i++) {
+        if (chips[i].getAttribute("data-filter") === filter) {
+          chips[i].classList.add("active");
+        } else {
+          chips[i].classList.remove("active");
+        }
+      }
       renderPositions();
     }
 
@@ -1208,23 +1220,32 @@
       var btnRefresh = document.getElementById("btnRefresh");
       if (btnRefresh) btnRefresh.addEventListener("click", loadData);
 
-      document.querySelectorAll(".nav-item").forEach(function(btn) {
-        btn.addEventListener("click", function() {
-          switchTab(btn.getAttribute("data-tab"));
-        });
-      });
+      var navs = document.querySelectorAll(".nav-item");
+      for (var i = 0; i < navs.length; i++) {
+        (function(btn) {
+          btn.addEventListener("click", function() {
+            switchTab(btn.getAttribute("data-tab"));
+          });
+        })(navs[i]);
+      }
 
-      document.querySelectorAll("#accountChips .chip").forEach(function(chip) {
-        chip.addEventListener("click", function() {
-          setPosFilter(chip.getAttribute("data-filter"));
-        });
-      });
+      var chips = document.querySelectorAll("#accountChips .chip");
+      for (var j = 0; j < chips.length; j++) {
+        (function(chip) {
+          chip.addEventListener("click", function() {
+            setPosFilter(chip.getAttribute("data-filter"));
+          });
+        })(chips[j]);
+      }
 
-      document.querySelectorAll("[data-preset]").forEach(function(btn) {
-        btn.addEventListener("click", function() {
-          runPreset(btn.getAttribute("data-preset"));
-        });
-      });
+      var presets = document.querySelectorAll("[data-preset]");
+      for (var k = 0; k < presets.length; k++) {
+        (function(btn) {
+          btn.addEventListener("click", function() {
+            runPreset(btn.getAttribute("data-preset"));
+          });
+        })(presets[k]);
+      }
 
       var btnExec = document.getElementById("btnExecJson");
       if (btnExec) btnExec.addEventListener("click", sendJsonCommand);
