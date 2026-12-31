@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0A131F">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>ИИС-3 Пульт v13</title>
+  <title>ИИС-3 Пульт v14</title>
   <style>
     :root {
       --bg-main: #0A131F;
@@ -717,7 +717,18 @@
       var dec = decimals !== undefined ? decimals : 0;
       var fixed = val.toFixed(dec);
       var parts = fixed.split(".");
-      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      var intPart = parts[0];
+      var sign = "";
+      if (intPart[0] === "-") {
+        sign = "-";
+        intPart = intPart.slice(1);
+      }
+      var res = "";
+      for (var i = 0; i < intPart.length; i++) {
+        if (i > 0 && (intPart.length - i) % 3 === 0) res += " ";
+        res += intPart[i];
+      }
+      parts[0] = sign + res;
       return parts.join(",") + " ₽";
     }
 
@@ -734,7 +745,11 @@
       }
       var navs = document.querySelectorAll(".nav-item");
       for (var j = 0; j < navs.length; j++) {
-        navs[j].classList.toggle("active", navs[j].getAttribute("data-tab") === tabId);
+        if (navs[j].getAttribute("data-tab") === tabId) {
+          navs[j].classList.add("active");
+        } else {
+          navs[j].classList.remove("active");
+        }
       }
       var target = document.getElementById("tab-" + tabId);
       if (target) target.classList.add("active");
@@ -744,7 +759,11 @@
       currentFilter = filter;
       var chips = document.querySelectorAll("#accountChips .chip");
       for (var i = 0; i < chips.length; i++) {
-        chips[i].classList.toggle("active", chips[i].getAttribute("data-filter") === filter);
+        if (chips[i].getAttribute("data-filter") === filter) {
+          chips[i].classList.add("active");
+        } else {
+          chips[i].classList.remove("active");
+        }
       }
       renderPositions();
     }
