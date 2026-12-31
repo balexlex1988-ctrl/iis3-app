@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0A131F">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>ИИС-3 Пульт v9</title>
+  <title>ИИС-3 Пульт v10</title>
   <style>
     :root {
       --bg-main: #0A131F;
@@ -55,7 +55,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(10, 19, 31, 0.9);
+      background: rgba(10, 19, 31, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -472,6 +472,7 @@
       font-size: 12px;
       margin-bottom: 12px;
       display: none;
+      word-break: break-word;
     }
 
     .empty-state {
@@ -813,11 +814,18 @@
       b.style.display = "block";
     }
 
+    function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { ...options, signal: controller.signal })
+        .finally(() => clearTimeout(timer));
+    }
+
     async function fetchDirectMoexBlueChips() {
       try {
         const tickers = BLUE_CHIPS_META.map(b => b.ticker).join(",");
         const url = "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities,marketdata&securities=" + encodeURIComponent(tickers);
-        const res = await fetch(url);
+        const res = await fetchWithTimeout(url, {}, 10000);
         if (!res.ok) return [];
         const json = await res.json();
 
@@ -878,42 +886,68 @@
 
       if (action === "getDashboard") {
         const sep = WEB_APP_URL.indexOf("?") === -1 ? "?" : "&";
-        const res = await fetch(WEB_APP_URL + sep + "action=getDashboard&_t=" + Date.now(), {
-          method: "GET",
-          cache: "no-store"
-        });
-        if (!res.ok) throw new Error("Ошибка HTTP " + res.status);
-        return await res.json();
+        const res = await fetchWithTimeout(
+          WEB_APP_URL + sep + "action=getDashboard&_t=" + Date.now(),
+          { method: "GET", redirect: "follow" },
+          18000
+        );
+        const rawText = await res.text();
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        try {
+          return JSON.parse(rawText);
+        } catch (parseErr) {
+          if (rawText.indexOf("<!DOCTYPE html") !== -1 || rawText.indexOf("ServiceLogin") !== -1) {
+            throw new Error("Apps Script вернул HTML вместо JSON. Проверьте развёртывание Web App (Новая версия, доступ: Все).");
+          }
+          throw new Error("Некорректный ответ сервера: " + rawText.slice(0, 120));
+        }
       } else if (action === "executeJson") {
-        const res = await fetch(WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "executeJson", jsonText: payload.jsonText })
-        });
-        if (!res.ok) throw new Error("Ошибка HTTP " + res.status);
-        const data = await res.json();
-        return data.result || JSON.stringify(data);
+        const res = await fetchWithTimeout(
+          WEB_APP_URL,
+          {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "executeJson", jsonText: payload.jsonText })
+          },
+          25000
+        );
+        const rawText = await res.text();
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        try {
+          const data = JSON.parse(rawText);
+          return data.result || JSON.stringify(data);
+        } catch (e) {
+          return rawText;
+        }
       }
     }
 
     async function loadData(forceRefresh = false) {
       const btn = document.getElementById("btnRefresh");
       btn.classList.add("loading");
-      try {
-        showBanner("");
-        const [data, moexDirect] = await Promise.all([
-          callBackend("getDashboard"),
-          fetchDirectMoexBlueChips()
-        ]);
-        appData = data || {};
-        fallbackMoexChips = moexDirect || [];
-        renderAll();
-      } catch (err) {
-        showBanner("⚠️ " + err.message);
-        fallbackMoexChips = await fetchDirectMoexBlueChips();
-        if (fallbackMoexChips.length) {
+      document.getElementById("activePeriodLabel").textContent = "Синхронизация...";
+
+      // Загружаем голубые фишки MOEX независимо от Google Apps Script
+      fetchDirectMoexBlueChips().then(chips => {
+        if (chips && chips.length) {
+          fallbackMoexChips = chips;
           renderStocks();
         }
+      });
+
+      try {
+        showBanner("");
+        const data = await callBackend("getDashboard");
+        appData = data || {};
+        renderAll();
+      } catch (err) {
+        const msg = err.name === "AbortError"
+          ? "Таймаут ответа от Google Apps Script (18 сек). Проверьте публикацию новой версии Web App."
+          : err.message;
+        document.getElementById("activePeriodLabel").textContent = "Ошибка связи с таблицей";
+        document.getElementById("positionsList").innerHTML = `<div class="empty-state">Не удалось загрузить позиции из таблицы</div>`;
+        showBanner("⚠️ " + msg);
       } finally {
         btn.classList.remove("loading");
       }
@@ -1089,7 +1123,7 @@
 
       const chipsEl = document.getElementById("blueChipsList");
       if (!chips.length) {
-        chipsEl.innerHTML = `<div class="empty-state">Не удалось загрузить котировки MOEX ISS</div>`;
+        chipsEl.innerHTML = `<div class="empty-state">Загрузка котировок Мосбиржи...</div>`;
       } else {
         chipsEl.innerHTML = chips.map(w => {
           const ticker = w.ticker || w.secid || "";
