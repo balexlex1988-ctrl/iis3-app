@@ -3,16 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#1C4587">
+  <meta name="theme-color" content="#0f172a">
   <title>ИИС-3 Пульт</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <style>
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1C4587; }
-    iframe { width: 100%; height: 100%; border: none; display: block; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    iframe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
   </style>
 </head>
 <body>
-  <iframe src="https://script.google.com/macros/s/AKfycbyO5YNPNjxcot-0T8wE9bL5PojadkKUciftpQnsfMXPvrP0pWkBiJp2D_K98q_G0tNT8Q/exec" allow="clipboard-read; clipboard-write"></iframe>
+  <iframe 
+    src="https://script.google.com/macros/s/AKfycbyO5YNPNjxcot-0T8wE9bL5PojadkKUciftpQnsfMXPvrP0pWkBiJp2D_K98q_G0tNT8Q/exec" 
+    allow="clipboard-read; clipboard-write"
+    sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation">
+  </iframe>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js');
