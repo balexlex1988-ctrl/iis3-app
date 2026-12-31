@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0A131F">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>ИИС-3 Пульт v16</title>
+  <title>ИИС-3 Пульт v17</title>
   <style>
     :root {
       --bg-main: #0A131F;
@@ -789,8 +789,7 @@
     }
 
     function fetchDirectMoexBlueChips() {
-      var tickers = BLUE_CHIPS_META.map(function(b) { return b.ticker; }).join(",");
-      var url = "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities,marketdata&securities=" + encodeURIComponent(tickers);
+      var url = "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities,marketdata";
       return fetchWithTimeout(url, {}, 12000)
         .then(function(res) { return res.ok ? res.json() : null; })
         .then(function(json) {
@@ -833,7 +832,18 @@
             };
           });
         })
-        .catch(function() { return []; });
+        .catch(function() {
+          return BLUE_CHIPS_META.map(function(meta) {
+            return {
+              ticker: meta.ticker,
+              name: meta.name,
+              curPrice: "Т-Инвест ↗",
+              changePct: 0,
+              signal: "Голубая фишка MOEX",
+              link: "https://www.tbank.ru/invest/stocks/" + encodeURIComponent(meta.ticker) + "/"
+            };
+          });
+        });
     }
 
     function callBackend(action, payload) {
