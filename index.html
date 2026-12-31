@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0A131F">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>ИИС-3 Пульт v10</title>
+  <title>ИИС-3 Пульт v11</title>
   <style>
     :root {
       --bg-main: #0A131F;
@@ -55,7 +55,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(10, 19, 31, 0.92);
+      background: rgba(10, 19, 31, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -520,7 +520,7 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="btn-icon" id="btnRefresh" onclick="loadData(true)" title="Обновить данные">
+      <button type="button" class="btn-icon" id="btnRefresh" title="Обновить данные">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 2v6h-6"></path>
           <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
@@ -578,11 +578,11 @@
       </div>
 
       <div class="chips" id="accountChips">
-        <button class="chip active" data-filter="all" onclick="setPosFilter('all', this)">Все бумаги</button>
-        <button class="chip" data-filter="ИИС-3" onclick="setPosFilter('ИИС-3', this)">ИИС-3</button>
-        <button class="chip" data-filter="Брокер" onclick="setPosFilter('Брокер', this)">Брокерский</button>
-        <button class="chip" data-filter="bond" onclick="setPosFilter('bond', this)">Облигации</button>
-        <button class="chip" data-filter="share" onclick="setPosFilter('share', this)">Акции</button>
+        <button type="button" class="chip active" data-filter="all">Все бумаги</button>
+        <button type="button" class="chip" data-filter="ИИС-3">ИИС-3</button>
+        <button type="button" class="chip" data-filter="Брокер">Брокерский</button>
+        <button type="button" class="chip" data-filter="bond">Облигации</button>
+        <button type="button" class="chip" data-filter="share">Акции</button>
       </div>
 
       <div class="card">
@@ -692,10 +692,10 @@
           <span class="card-title">Быстрые действия сервера</span>
         </div>
         <div class="preset-grid">
-          <button class="btn-secondary" onclick="runPreset('syncTInvestPortfolios')">🔄 Синхр. Т-Инвестиции</button>
-          <button class="btn-secondary" onclick="runPreset('runWatchdog')">🚨 Сторож портфеля</button>
-          <button class="btn-secondary" onclick="runPreset('fetchMarketNews')">📰 Собрать новости</button>
-          <button class="btn-secondary" onclick="runPreset('testNotifications')">🔔 Тест уведомлений</button>
+          <button type="button" class="btn-secondary" data-preset="syncTInvestPortfolios">🔄 Синхр. Т-Инвестиции</button>
+          <button type="button" class="btn-secondary" data-preset="runWatchdog">🚨 Сторож портфеля</button>
+          <button type="button" class="btn-secondary" data-preset="fetchMarketNews">📰 Собрать новости</button>
+          <button type="button" class="btn-secondary" data-preset="testNotifications">🔔 Тест уведомлений</button>
         </div>
       </div>
 
@@ -704,7 +704,7 @@
           <span class="card-title">Выполнить JSON-команду ИИ</span>
         </div>
         <textarea id="jsonCommandInput" class="json-input" placeholder='{"type":"runFunction","functionName":"syncTInvestPortfolios"}'></textarea>
-        <button class="btn-primary" id="btnExecJson" onclick="sendJsonCommand()">Отправить команду в таблицу</button>
+        <button type="button" class="btn-primary" id="btnExecJson">Отправить команду в таблицу</button>
         <div id="consoleOutput" class="console-out"></div>
       </div>
 
@@ -721,27 +721,27 @@
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-item active" onclick="switchTab('portfolio', this)">
+    <button type="button" class="nav-item active" data-tab="portfolio">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
         <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
       </svg>
       <span>Портфель</span>
     </button>
-    <button class="nav-item" onclick="switchTab('plan', this)">
+    <button type="button" class="nav-item" data-tab="plan">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
       </svg>
       <span>План/Вычет</span>
     </button>
-    <button class="nav-item" onclick="switchTab('stocks', this)">
+    <button type="button" class="nav-item" data-tab="stocks">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
         <polyline points="16 7 22 7 22 13"></polyline>
       </svg>
       <span>Акции</span>
     </button>
-    <button class="nav-item" onclick="switchTab('ai', this)">
+    <button type="button" class="nav-item" data-tab="ai">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
         <line x1="9" y1="9" x2="15" y2="15"></line>
@@ -752,9 +752,9 @@
   </nav>
 
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxkMGRHJdp1OSuKdgISVvu_d2FtNtiAxU6VHu_21bYnAo_4neTC0JvGQafVl6O4tX3ZGA/exec";
+    var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxkMGRHJdp1OSuKdgISVvu_d2FtNtiAxU6VHu_21bYnAo_4neTC0JvGQafVl6O4tX3ZGA/exec";
 
-    const BLUE_CHIPS_META = [
+    var BLUE_CHIPS_META = [
       { ticker: "SBER", name: "Сбербанк" },
       { ticker: "LKOH", name: "ЛУКОЙЛ" },
       { ticker: "GAZP", name: "Газпром" },
@@ -772,17 +772,16 @@
       { ticker: "OZON", name: "Озон" }
     ];
 
-    let appData = null;
-    let fallbackMoexChips = [];
-    let currentFilter = "all";
-
-    const isGasEmbedded = (typeof google !== "undefined" && google.script && google.script.run);
+    var appData = null;
+    var fallbackMoexChips = [];
+    var currentFilter = "all";
+    var isGasEmbedded = (typeof google !== "undefined" && google.script && google.script.run);
 
     function parseRub(str) {
       if (typeof str === "number") return str;
       if (!str || typeof str !== "string") return 0;
-      const cleaned = str.replace(/\s+/g, "").replace(",", ".").replace(/[^\d.-]/g, "");
-      const num = parseFloat(cleaned);
+      var cleaned = str.replace(/\s+/g, "").replace(",", ".").replace(/[^\d.-]/g, "");
+      var num = parseFloat(cleaned);
       return isNaN(num) ? 0 : num;
     }
 
@@ -790,22 +789,25 @@
       return num.toLocaleString("ru-RU", { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " ₽";
     }
 
-    function switchTab(tabId, btnEl) {
-      document.querySelectorAll(".tab-pane").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
-      document.getElementById("tab-" + tabId).classList.add("active");
-      if (btnEl) btnEl.classList.add("active");
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-pane").forEach(function(el) { el.classList.remove("active"); });
+      document.querySelectorAll(".nav-item").forEach(function(el) {
+        el.classList.toggle("active", el.getAttribute("data-tab") === tabId);
+      });
+      var target = document.getElementById("tab-" + tabId);
+      if (target) target.classList.add("active");
     }
 
-    function setPosFilter(filter, btnEl) {
+    function setPosFilter(filter) {
       currentFilter = filter;
-      document.querySelectorAll("#accountChips .chip").forEach(c => c.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
+      document.querySelectorAll("#accountChips .chip").forEach(function(c) {
+        c.classList.toggle("active", c.getAttribute("data-filter") === filter);
+      });
       renderPositions();
     }
 
     function showBanner(msg) {
-      const b = document.getElementById("configBanner");
+      var b = document.getElementById("configBanner");
       if (!msg) {
         b.style.display = "none";
         return;
@@ -814,66 +816,68 @@
       b.style.display = "block";
     }
 
-    function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      return fetch(url, { ...options, signal: controller.signal })
-        .finally(() => clearTimeout(timer));
+    function fetchWithTimeout(url, options, timeoutMs) {
+      var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = controller ? setTimeout(function() { controller.abort(); }, timeoutMs) : null;
+      var opts = options || {};
+      if (controller) opts.signal = controller.signal;
+      return fetch(url, opts).finally(function() {
+        if (timer) clearTimeout(timer);
+      });
     }
 
-    async function fetchDirectMoexBlueChips() {
-      try {
-        const tickers = BLUE_CHIPS_META.map(b => b.ticker).join(",");
-        const url = "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities,marketdata&securities=" + encodeURIComponent(tickers);
-        const res = await fetchWithTimeout(url, {}, 10000);
-        if (!res.ok) return [];
-        const json = await res.json();
+    function fetchDirectMoexBlueChips() {
+      var tickers = BLUE_CHIPS_META.map(function(b) { return b.ticker; }).join(",");
+      var url = "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities,marketdata&securities=" + encodeURIComponent(tickers);
+      return fetchWithTimeout(url, {}, 12000)
+        .then(function(res) { return res.ok ? res.json() : null; })
+        .then(function(json) {
+          if (!json || !json.securities || !json.marketdata) return [];
+          var secCols = json.securities.columns;
+          var secRows = json.securities.data;
+          var mdCols = json.marketdata.columns;
+          var mdRows = json.marketdata.data;
 
-        const secCols = json.securities.columns;
-        const secRows = json.securities.data;
-        const mdCols = json.marketdata.columns;
-        const mdRows = json.marketdata.data;
+          var secMap = {};
+          secRows.forEach(function(r) {
+            var t = r[secCols.indexOf("SECID")];
+            secMap[t] = {
+              shortName: r[secCols.indexOf("SHORTNAME")],
+              prevPrice: r[secCols.indexOf("PREVPRICE")]
+            };
+          });
 
-        const secMap = {};
-        secRows.forEach(r => {
-          const t = r[secCols.indexOf("SECID")];
-          secMap[t] = {
-            shortName: r[secCols.indexOf("SHORTNAME")],
-            prevPrice: r[secCols.indexOf("PREVPRICE")]
-          };
-        });
+          var mdMap = {};
+          mdRows.forEach(function(r) {
+            var t = r[mdCols.indexOf("SECID")];
+            mdMap[t] = {
+              last: r[mdCols.indexOf("LAST")],
+              changePct: r[mdCols.indexOf("LASTTOPREVPRICE")]
+            };
+          });
 
-        const mdMap = {};
-        mdRows.forEach(r => {
-          const t = r[mdCols.indexOf("SECID")];
-          mdMap[t] = {
-            last: r[mdCols.indexOf("LAST")],
-            changePct: r[mdCols.indexOf("LASTTOPREVPRICE")]
-          };
-        });
-
-        return BLUE_CHIPS_META.map(meta => {
-          const s = secMap[meta.ticker] || {};
-          const m = mdMap[meta.ticker] || {};
-          const price = (m.last !== null && m.last !== undefined) ? m.last : s.prevPrice;
-          const chg = (m.changePct !== null && m.changePct !== undefined) ? Number(m.changePct) : 0;
-          return {
-            ticker: meta.ticker,
-            name: meta.name || s.shortName || meta.ticker,
-            price: price !== null && price !== undefined ? price : "—",
-            changePct: chg,
-            signal: "MOEX ISS (прямая котировка)",
-            url: "https://www.tbank.ru/invest/stocks/" + encodeURIComponent(meta.ticker) + "/"
-          };
-        });
-      } catch (e) {
-        return [];
-      }
+          return BLUE_CHIPS_META.map(function(meta) {
+            var s = secMap[meta.ticker] || {};
+            var m = mdMap[meta.ticker] || {};
+            var price = (m.last !== null && m.last !== undefined) ? m.last : s.prevPrice;
+            var chg = (m.changePct !== null && m.changePct !== undefined) ? Number(m.changePct) : 0;
+            return {
+              ticker: meta.ticker,
+              name: meta.name || s.shortName || meta.ticker,
+              price: price !== null && price !== undefined ? price : "—",
+              changePct: chg,
+              signal: "MOEX ISS (прямая котировка)",
+              url: "https://www.tbank.ru/invest/stocks/" + encodeURIComponent(meta.ticker) + "/"
+            };
+          });
+        })
+        .catch(function() { return []; });
     }
 
-    async function callBackend(action, payload = {}) {
+    function callBackend(action, payload) {
+      payload = payload || {};
       if (isGasEmbedded) {
-        return new Promise((resolve, reject) => {
+        return new Promise(function(resolve, reject) {
           if (action === "getDashboard") {
             google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).getAppDashboardData();
           } else if (action === "executeJson") {
@@ -885,24 +889,26 @@
       }
 
       if (action === "getDashboard") {
-        const sep = WEB_APP_URL.indexOf("?") === -1 ? "?" : "&";
-        const res = await fetchWithTimeout(
+        var sep = WEB_APP_URL.indexOf("?") === -1 ? "?" : "&";
+        return fetchWithTimeout(
           WEB_APP_URL + sep + "action=getDashboard&_t=" + Date.now(),
           { method: "GET", redirect: "follow" },
           18000
-        );
-        const rawText = await res.text();
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        try {
-          return JSON.parse(rawText);
-        } catch (parseErr) {
-          if (rawText.indexOf("<!DOCTYPE html") !== -1 || rawText.indexOf("ServiceLogin") !== -1) {
-            throw new Error("Apps Script вернул HTML вместо JSON. Проверьте развёртывание Web App (Новая версия, доступ: Все).");
-          }
-          throw new Error("Некорректный ответ сервера: " + rawText.slice(0, 120));
-        }
+        ).then(function(res) {
+          return res.text().then(function(rawText) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            try {
+              return JSON.parse(rawText);
+            } catch (parseErr) {
+              if (rawText.indexOf("<!DOCTYPE html") !== -1 || rawText.indexOf("ServiceLogin") !== -1) {
+                throw new Error("Apps Script вернул HTML вместо JSON. Проверьте doGet(e) в AI_Controller.gs и публикацию новой версии.");
+              }
+              throw new Error("Некорректный ответ сервера: " + rawText.slice(0, 120));
+            }
+          });
+        });
       } else if (action === "executeJson") {
-        const res = await fetchWithTimeout(
+        return fetchWithTimeout(
           WEB_APP_URL,
           {
             method: "POST",
@@ -911,46 +917,50 @@
             body: JSON.stringify({ action: "executeJson", jsonText: payload.jsonText })
           },
           25000
-        );
-        const rawText = await res.text();
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        try {
-          const data = JSON.parse(rawText);
-          return data.result || JSON.stringify(data);
-        } catch (e) {
-          return rawText;
-        }
+        ).then(function(res) {
+          return res.text().then(function(rawText) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            try {
+              var data = JSON.parse(rawText);
+              return data.result || JSON.stringify(data);
+            } catch (e) {
+              return rawText;
+            }
+          });
+        });
       }
+      return Promise.reject(new Error("Неизвестное действие"));
     }
 
-    async function loadData(forceRefresh = false) {
-      const btn = document.getElementById("btnRefresh");
-      btn.classList.add("loading");
+    function loadData() {
+      var btn = document.getElementById("btnRefresh");
+      if (btn) btn.classList.add("loading");
       document.getElementById("activePeriodLabel").textContent = "Синхронизация...";
 
-      // Загружаем голубые фишки MOEX независимо от Google Apps Script
-      fetchDirectMoexBlueChips().then(chips => {
+      fetchDirectMoexBlueChips().then(function(chips) {
         if (chips && chips.length) {
           fallbackMoexChips = chips;
           renderStocks();
         }
       });
 
-      try {
-        showBanner("");
-        const data = await callBackend("getDashboard");
-        appData = data || {};
-        renderAll();
-      } catch (err) {
-        const msg = err.name === "AbortError"
-          ? "Таймаут ответа от Google Apps Script (18 сек). Проверьте публикацию новой версии Web App."
-          : err.message;
-        document.getElementById("activePeriodLabel").textContent = "Ошибка связи с таблицей";
-        document.getElementById("positionsList").innerHTML = `<div class="empty-state">Не удалось загрузить позиции из таблицы</div>`;
-        showBanner("⚠️ " + msg);
-      } finally {
-        btn.classList.remove("loading");
-      }
+      callBackend("getDashboard")
+        .then(function(data) {
+          showBanner("");
+          appData = data || {};
+          renderAll();
+        })
+        .catch(function(err) {
+          var msg = (err && err.name === "AbortError")
+            ? "Таймаут ответа от Google Apps Script (18 сек). Проверьте публикацию новой версии Web App."
+            : (err && err.message ? err.message : String(err));
+          document.getElementById("activePeriodLabel").textContent = "Ошибка связи с таблицей";
+          document.getElementById("positionsList").innerHTML = '<div class="empty-state">Не удалось загрузить позиции из таблицы</div>';
+          showBanner("⚠️ " + msg);
+        })
+        .finally(function() {
+          if (btn) btn.classList.remove("loading");
+        });
     }
 
     function renderAll() {
@@ -966,24 +976,23 @@
       document.getElementById("kpiToBuy").textContent = appData.toBuy || "—";
       document.getElementById("kpiDeposit").textContent = "Докинуть: " + (appData.needDeposit || "—");
 
-      const bondVal = parseRub(appData.bondRub);
-      const stockVal = parseRub(appData.stockRub);
-      const cashVal = parseRub(appData.cash);
-      const total = bondVal + stockVal + cashVal;
+      var bondVal = parseRub(appData.bondRub);
+      var stockVal = parseRub(appData.stockRub);
+      var cashVal = parseRub(appData.cash);
+      var total = bondVal + stockVal + cashVal;
 
       document.getElementById("totalCapitalPill").textContent = total > 0 ? formatRub(total) : "—";
       if (total > 0) {
-        const bPct = Math.round((bondVal / total) * 100);
-        const sPct = Math.round((stockVal / total) * 100);
-        const cPct = Math.max(0, 100 - bPct - sPct);
+        var bPct = Math.round((bondVal / total) * 100);
+        var sPct = Math.round((stockVal / total) * 100);
+        var cPct = Math.max(0, 100 - bPct - sPct);
         document.getElementById("segBond").style.width = bPct + "%";
         document.getElementById("segStock").style.width = sPct + "%";
         document.getElementById("segCash").style.width = cPct + "%";
-        document.getElementById("allocLegend").innerHTML = `
-          <span><i class="legend-dot" style="background:var(--accent)"></i>Облигации: ${bPct}%</span>
-          <span><i class="legend-dot" style="background:var(--purple)"></i>Акции: ${sPct}%</span>
-          <span><i class="legend-dot" style="background:var(--amber)"></i>Кэш: ${cPct}%</span>
-        `;
+        document.getElementById("allocLegend").innerHTML =
+          '<span><i class="legend-dot" style="background:var(--accent)"></i>Облигации: ' + bPct + '%</span>' +
+          '<span><i class="legend-dot" style="background:var(--purple)"></i>Акции: ' + sPct + '%</span>' +
+          '<span><i class="legend-dot" style="background:var(--amber)"></i>Кэш: ' + cPct + '%</span>';
       }
 
       renderPositions();
@@ -993,9 +1002,9 @@
     }
 
     function renderPositions() {
-      const container = document.getElementById("positionsList");
-      const list = (appData && appData.positions) ? appData.positions : [];
-      const filtered = list.filter(item => {
+      var container = document.getElementById("positionsList");
+      var list = (appData && appData.positions) ? appData.positions : [];
+      var filtered = list.filter(function(item) {
         if (currentFilter === "all") return true;
         if (currentFilter === "ИИС-3" || currentFilter === "Брокер") return item.account === currentFilter;
         return item.type === currentFilter;
@@ -1004,35 +1013,33 @@
       document.getElementById("posCountPill").textContent = filtered.length;
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="empty-state">По выбранному фильтру бумаг не найдено</div>`;
+        container.innerHTML = '<div class="empty-state">По выбранному фильтру бумаг не найдено</div>';
         return;
       }
 
-      container.innerHTML = filtered.map(p => {
-        const cls = p.isPositive ? "pos-green" : "pos-red";
-        const payInfo = p.payout ? ` • Выплата: ${p.payout} (${p.payDate || ""})` : "";
-        return `
-          <div class="item-row">
-            <div class="item-main">
-              <div class="item-title">
-                <span>${escapeHtml(p.name)}</span>
-                <span class="pill" style="font-size:10px;padding:2px 6px;">${escapeHtml(p.account)}</span>
-              </div>
-              <div class="item-meta">${escapeHtml(p.qty)} шт. • Цена: ${escapeHtml(p.price)}${escapeHtml(payInfo)}</div>
-              ${p.url ? `<a class="link-btn" href="${p.url}" target="_blank" rel="noopener">Открыть в Т-Инвестициях ↗</a>` : ""}
-            </div>
-            <div class="item-right">
-              <div class="item-price">${escapeHtml(p.total)}</div>
-              <div class="item-meta ${cls}">${escapeHtml(p.pct || "")}</div>
-            </div>
-          </div>
-        `;
+      container.innerHTML = filtered.map(function(p) {
+        var cls = p.isPositive ? "pos-green" : "pos-red";
+        var payInfo = p.payout ? " • Выплата: " + p.payout + " (" + (p.payDate || "") + ")" : "";
+        return '<div class="item-row">' +
+          '<div class="item-main">' +
+            '<div class="item-title">' +
+              '<span>' + escapeHtml(p.name) + '</span>' +
+              '<span class="pill" style="font-size:10px;padding:2px 6px;">' + escapeHtml(p.account) + '</span>' +
+            '</div>' +
+            '<div class="item-meta">' + escapeHtml(p.qty) + ' шт. • Цена: ' + escapeHtml(p.price) + escapeHtml(payInfo) + '</div>' +
+            (p.url ? '<a class="link-btn" href="' + p.url + '" target="_blank" rel="noopener">Открыть в Т-Инвестициях ↗</a>' : '') +
+          '</div>' +
+          '<div class="item-right">' +
+            '<div class="item-price">' + escapeHtml(p.total) + '</div>' +
+            '<div class="item-meta ' + cls + '">' + escapeHtml(p.pct || "") + '</div>' +
+          '</div>' +
+        '</div>';
       }).join("");
     }
 
     function renderPlanAndTax() {
-      const tax = (appData && appData.tax) ? appData.tax : {};
-      const pct = tax.pct2027 || 0;
+      var tax = (appData && appData.tax) ? appData.tax : {};
+      var pct = tax.pct2027 || 0;
       document.getElementById("taxPctPill").textContent = pct + "%";
       document.getElementById("taxProgressFill").style.width = pct + "%";
       document.getElementById("taxIn2027").textContent = tax.in2027 || "0 ₽";
@@ -1040,151 +1047,125 @@
       document.getElementById("taxLeft2027").textContent = tax.left2027 || "400 000 ₽";
       document.getElementById("taxIn2026").textContent = tax.in2026 || "0 ₽";
 
-      const radar = (appData && appData.radar) ? appData.radar : [];
+      var radar = (appData && appData.radar) ? appData.radar : [];
       document.getElementById("radarCountPill").textContent = radar.length;
-      const radarEl = document.getElementById("radarList");
+      var radarEl = document.getElementById("radarList");
       if (!radar.length) {
-        radarEl.innerHTML = `<div class="empty-state">Нет бумаг со статусом «МОЖНО БРАТЬ»</div>`;
+        radarEl.innerHTML = '<div class="empty-state">Нет бумаг со статусом «МОЖНО БРАТЬ»</div>';
       } else {
-        radarEl.innerHTML = radar.map(r => `
-          <div class="item-row">
-            <div class="item-main">
-              <div class="item-title">${escapeHtml(r.text)}</div>
-              ${r.url ? `<a class="link-btn" href="${r.url}" target="_blank" rel="noopener">Купить в Т-Инвестициях ↗</a>` : ""}
-            </div>
-          </div>
-        `).join("");
+        radarEl.innerHTML = radar.map(function(r) {
+          return '<div class="item-row"><div class="item-main"><div class="item-title">' + escapeHtml(r.text) + '</div>' +
+            (r.url ? '<a class="link-btn" href="' + r.url + '" target="_blank" rel="noopener">Купить в Т-Инвестициях ↗</a>' : '') +
+            '</div></div>';
+        }).join("");
       }
 
-      const buyList = (appData && appData.buyList) ? appData.buyList : [];
+      var buyList = (appData && appData.buyList) ? appData.buyList : [];
       document.getElementById("buyListCountPill").textContent = buyList.length;
-      const buyEl = document.getElementById("buyListContainer");
+      var buyEl = document.getElementById("buyListContainer");
       if (!buyList.length) {
-        buyEl.innerHTML = `<div class="empty-state">На текущий месяц покупок не запланировано</div>`;
+        buyEl.innerHTML = '<div class="empty-state">На текущий месяц покупок не запланировано</div>';
       } else {
-        buyEl.innerHTML = buyList.map(b => `
-          <div class="item-row">
-            <div class="item-main">
-              <div class="item-title">${escapeHtml(b.name)}</div>
-              <div class="item-meta">Докупить: <b>${b.qty} шт.</b> по ${escapeHtml(b.price)}</div>
-              ${b.url ? `<a class="link-btn" href="${b.url}" target="_blank" rel="noopener">Перейти к выпуску ↗</a>` : ""}
-            </div>
-            <div class="item-right">
-              <div class="item-price">${escapeHtml(b.cost)}</div>
-            </div>
-          </div>
-        `).join("");
+        buyEl.innerHTML = buyList.map(function(b) {
+          return '<div class="item-row"><div class="item-main">' +
+            '<div class="item-title">' + escapeHtml(b.name) + '</div>' +
+            '<div class="item-meta">Докупить: <b>' + b.qty + ' шт.</b> по ' + escapeHtml(b.price) + '</div>' +
+            (b.url ? '<a class="link-btn" href="' + b.url + '" target="_blank" rel="noopener">Перейти к выпуску ↗</a>' : '') +
+            '</div><div class="item-right"><div class="item-price">' + escapeHtml(b.cost) + '</div></div></div>';
+        }).join("");
       }
 
-      const cal = (appData && appData.calendar) ? appData.calendar : [];
-      const calBody = document.getElementById("calendarBody");
+      var cal = (appData && appData.calendar) ? appData.calendar : [];
+      var calBody = document.getElementById("calendarBody");
       if (!cal.length) {
-        calBody.innerHTML = `<tr><td colspan="4" class="empty-state">Календарь выплат не заполнен</td></tr>`;
+        calBody.innerHTML = '<tr><td colspan="4" class="empty-state">Календарь выплат не заполнен</td></tr>';
       } else {
-        calBody.innerHTML = cal.map(c => `
-          <tr class="${c.isTotal ? "total-row" : ""}">
-            <td>${escapeHtml(c.month)}</td>
-            <td>${escapeHtml(c.iis || "—")}</td>
-            <td>${escapeHtml(c.broker || "—")}</td>
-            <td>${escapeHtml(c.total || "—")}</td>
-          </tr>
-        `).join("");
+        calBody.innerHTML = cal.map(function(c) {
+          return '<tr class="' + (c.isTotal ? "total-row" : "") + '">' +
+            '<td>' + escapeHtml(c.month) + '</td>' +
+            '<td>' + escapeHtml(c.iis || "—") + '</td>' +
+            '<td>' + escapeHtml(c.broker || "—") + '</td>' +
+            '<td>' + escapeHtml(c.total || "—") + '</td>' +
+            '</tr>';
+        }).join("");
       }
     }
 
     function renderStocks() {
-      const dips = (appData && appData.stockDips) ? appData.stockDips : [];
+      var dips = (appData && appData.stockDips) ? appData.stockDips : [];
       document.getElementById("dipsCountPill").textContent = dips.length;
-      const dipsEl = document.getElementById("stockDipsList");
+      var dipsEl = document.getElementById("stockDipsList");
       if (!dips.length) {
-        dipsEl.innerHTML = `<div class="empty-state">Акций в просадке от 7% нет</div>`;
+        dipsEl.innerHTML = '<div class="empty-state">Акций в просадке от 7% нет</div>';
       } else {
-        dipsEl.innerHTML = dips.map(d => `
-          <div class="item-row">
-            <div class="item-main">
-              <div class="item-title">
-                <span>${escapeHtml(d.name)}</span>
-                <span class="pill red">${escapeHtml(d.drop)}</span>
-              </div>
-              <div class="item-meta">${escapeHtml(d.note || "")}</div>
-              ${d.url ? `<a class="link-btn" href="${d.url}" target="_blank" rel="noopener">График в Т-Инвестициях ↗</a>` : ""}
-            </div>
-            <div class="item-right">
-              <div class="item-price">${escapeHtml(d.price)}</div>
-              <div class="item-meta">Ср: ${escapeHtml(d.avgPrice)}</div>
-            </div>
-          </div>
-        `).join("");
+        dipsEl.innerHTML = dips.map(function(d) {
+          return '<div class="item-row"><div class="item-main">' +
+            '<div class="item-title"><span>' + escapeHtml(d.name) + '</span><span class="pill red">' + escapeHtml(d.drop) + '</span></div>' +
+            '<div class="item-meta">' + escapeHtml(d.note || "") + '</div>' +
+            (d.url ? '<a class="link-btn" href="' + d.url + '" target="_blank" rel="noopener">График в Т-Инвестициях ↗</a>' : '') +
+            '</div><div class="item-right"><div class="item-price">' + escapeHtml(d.price) + '</div>' +
+            '<div class="item-meta">Ср: ' + escapeHtml(d.avgPrice) + '</div></div></div>';
+        }).join("");
       }
 
-      const backendChips = (appData && (appData.watchlist || appData.blueChips || appData.moexScanner || appData.scanner)) || [];
-      const chips = backendChips.length ? backendChips : fallbackMoexChips;
+      var backendChips = (appData && (appData.watchlist || appData.blueChips || appData.moexScanner || appData.scanner)) || [];
+      var chips = backendChips.length ? backendChips : fallbackMoexChips;
       document.getElementById("blueChipsPill").textContent = chips.length ? (chips.length + " бумаг") : "MOEX ISS";
 
-      const chipsEl = document.getElementById("blueChipsList");
+      var chipsEl = document.getElementById("blueChipsList");
       if (!chips.length) {
-        chipsEl.innerHTML = `<div class="empty-state">Загрузка котировок Мосбиржи...</div>`;
+        chipsEl.innerHTML = '<div class="empty-state">Загрузка котировок Мосбиржи...</div>';
       } else {
-        chipsEl.innerHTML = chips.map(w => {
-          const ticker = w.ticker || w.secid || "";
-          const chgRaw = w.changePct !== undefined ? w.changePct : (w.change !== undefined ? w.change : w.pct);
-          const chg = parseRub(chgRaw);
-          const cls = chg >= 0 ? "pos-green" : "pos-red";
-          const sign = chg > 0 ? "+" : "";
-          const url = w.url || ("https://www.tbank.ru/invest/stocks/" + encodeURIComponent(ticker) + "/");
-          const priceStr = String(w.price || w.lastPrice || "—");
-          const hasRub = priceStr.indexOf("₽") !== -1 || priceStr === "—";
-          return `
-            <div class="item-row">
-              <div class="item-main">
-                <div class="item-title">
-                  <span>${escapeHtml(w.name || ticker)}</span>
-                  <span class="pill" style="font-size:10px;padding:2px 6px;">${escapeHtml(ticker)}</span>
-                </div>
-                <div class="item-meta">${escapeHtml(w.signal || w.status || w.note || "MOEX ISS")}</div>
-                <a class="link-btn" href="${url}" target="_blank" rel="noopener">Открыть ${escapeHtml(ticker)} ↗</a>
-              </div>
-              <div class="item-right">
-                <div class="item-price">${escapeHtml(priceStr)}${hasRub ? "" : " ₽"}</div>
-                ${chgRaw !== undefined && chgRaw !== null ? `<div class="item-meta ${cls}">${sign}${chg.toFixed(2)}%</div>` : ""}
-              </div>
-            </div>
-          `;
+        chipsEl.innerHTML = chips.map(function(w) {
+          var ticker = w.ticker || w.secid || "";
+          var chgRaw = w.changePct !== undefined ? w.changePct : (w.change !== undefined ? w.change : w.pct);
+          var chg = parseRub(chgRaw);
+          var cls = chg >= 0 ? "pos-green" : "pos-red";
+          var sign = chg > 0 ? "+" : "";
+          var url = w.url || ("https://www.tbank.ru/invest/stocks/" + encodeURIComponent(ticker) + "/");
+          var priceStr = String(w.price || w.lastPrice || "—");
+          var hasRub = priceStr.indexOf("₽") !== -1 || priceStr === "—";
+          return '<div class="item-row"><div class="item-main">' +
+            '<div class="item-title"><span>' + escapeHtml(w.name || ticker) + '</span>' +
+            '<span class="pill" style="font-size:10px;padding:2px 6px;">' + escapeHtml(ticker) + '</span></div>' +
+            '<div class="item-meta">' + escapeHtml(w.signal || w.status || w.note || "MOEX ISS") + '</div>' +
+            '<a class="link-btn" href="' + url + '" target="_blank" rel="noopener">Открыть ' + escapeHtml(ticker) + ' ↗</a>' +
+            '</div><div class="item-right"><div class="item-price">' + escapeHtml(priceStr) + (hasRub ? "" : " ₽") + '</div>' +
+            (chgRaw !== undefined && chgRaw !== null ? '<div class="item-meta ' + cls + '">' + sign + chg.toFixed(2) + '%</div>' : '') +
+            '</div></div>';
         }).join("");
       }
     }
 
     function renderNews() {
-      const news = (appData && appData.news) ? appData.news : [];
+      var news = (appData && appData.news) ? appData.news : [];
       document.getElementById("newsCountPill").textContent = news.length;
-      const newsEl = document.getElementById("newsList");
+      var newsEl = document.getElementById("newsList");
       if (!news.length) {
-        newsEl.innerHTML = `<div class="empty-state">Лента новостей пуста</div>`;
+        newsEl.innerHTML = '<div class="empty-state">Лента новостей пуста</div>';
       } else {
-        newsEl.innerHTML = news.map(n => `
-          <div class="item-row">
-            <div class="item-main">
-              <div class="item-title">
-                <span class="pill ${String(n.tag || "").indexOf("ПОРТФЕЛЬ") !== -1 ? "amber" : ""}" style="font-size:10px;">${escapeHtml(n.tag || "Рынок")}</span>
-                <span style="font-size:11px;color:var(--text-muted);">${escapeHtml(n.date || "")} • ${escapeHtml(n.source || "")}</span>
-              </div>
-              <div class="item-meta" style="color:var(--text-primary);margin-top:5px;">${escapeHtml(n.title)}</div>
-            </div>
-          </div>
-        `).join("");
+        newsEl.innerHTML = news.map(function(n) {
+          var tagStr = String(n.tag || "Рынок");
+          var isPort = tagStr.indexOf("ПОРТФЕЛЬ") !== -1;
+          return '<div class="item-row"><div class="item-main">' +
+            '<div class="item-title"><span class="pill ' + (isPort ? "amber" : "") + '" style="font-size:10px;">' + escapeHtml(tagStr) + '</span>' +
+            '<span style="font-size:11px;color:var(--text-muted);">' + escapeHtml(n.date || "") + ' • ' + escapeHtml(n.source || "") + '</span></div>' +
+            '<div class="item-meta" style="color:var(--text-primary);margin-top:5px;">' + escapeHtml(n.title) + '</div>' +
+            '</div></div>';
+        }).join("");
       }
     }
 
     function runPreset(fnName) {
-      const cmd = JSON.stringify({ type: "runFunction", functionName: fnName }, null, 2);
+      var cmd = JSON.stringify({ type: "runFunction", functionName: fnName }, null, 2);
       document.getElementById("jsonCommandInput").value = cmd;
       sendJsonCommand();
     }
 
-    async function sendJsonCommand() {
-      const input = document.getElementById("jsonCommandInput").value.trim();
-      const out = document.getElementById("consoleOutput");
-      const btn = document.getElementById("btnExecJson");
+    function sendJsonCommand() {
+      var input = document.getElementById("jsonCommandInput").value.trim();
+      var out = document.getElementById("consoleOutput");
+      var btn = document.getElementById("btnExecJson");
 
       if (!input) {
         out.style.display = "block";
@@ -1197,18 +1178,20 @@
       out.style.display = "block";
       out.textContent = "⏳ Отправка команды в Google Таблицу...";
 
-      try {
-        const result = await callBackend("executeJson", { jsonText: input });
-        out.textContent = "✅ Ответ сервера:
+      callBackend("executeJson", { jsonText: input })
+        .then(function(result) {
+          out.textContent = "✅ Ответ сервера:
 " + result;
-        await loadData(true);
-      } catch (err) {
-        out.textContent = "❌ Ошибка:
-" + err.message;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Отправить команду в таблицу";
-      }
+          loadData();
+        })
+        .catch(function(err) {
+          out.textContent = "❌ Ошибка:
+" + (err && err.message ? err.message : String(err));
+        })
+        .finally(function() {
+          btn.disabled = false;
+          btn.textContent = "Отправить команду в таблицу";
+        });
     }
 
     function escapeHtml(str) {
@@ -1221,9 +1204,39 @@
         .replace(/'/g, "&#039;");
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      loadData(false);
-    });
+    function initApp() {
+      var btnRefresh = document.getElementById("btnRefresh");
+      if (btnRefresh) btnRefresh.addEventListener("click", loadData);
+
+      document.querySelectorAll(".nav-item").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      document.querySelectorAll("#accountChips .chip").forEach(function(chip) {
+        chip.addEventListener("click", function() {
+          setPosFilter(chip.getAttribute("data-filter"));
+        });
+      });
+
+      document.querySelectorAll("[data-preset]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          runPreset(btn.getAttribute("data-preset"));
+        });
+      });
+
+      var btnExec = document.getElementById("btnExecJson");
+      if (btnExec) btnExec.addEventListener("click", sendJsonCommand);
+
+      loadData();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
