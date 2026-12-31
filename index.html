@@ -6,38 +6,38 @@
   <title>ИИС-3 Пульт</title>
   <style>
     :root {
-      --bg: #f0f4f8;
+      --bg: #f3f4f6;
       --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #1c4587;
-      --primary-hover: #16376c;
-      --primary-light: #e8f0fe;
-      --green: #137333;
-      --green-bg: #e6f4ea;
-      --red: #c5221f;
-      --red-bg: #fce8e6;
-      --amber: #b06000;
-      --amber-bg: #fef7e0;
-      --border: #d9e1f2;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-light: #ccfbf1;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --border: #e5e7eb;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 78px; -webkit-tap-highlight-color: transparent; }
 
     .header {
-      background: linear-gradient(135deg, #1c4587 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
       color: #fff; padding: 14px 16px;
       display: flex; justify-content: space-between; align-items: center;
-      position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(15,23,42,0.2);
+      position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,0.18);
     }
     .header-title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .cache-badge { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,0.16); color: #e2e8f0; }
-    .header-sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+    .cache-badge { font-size: 10px; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,0.14); color: #e5e7eb; }
+    .header-sub { font-size: 11px; color: #9ca3af; margin-top: 2px; }
     .refresh-btn {
-      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); color: #fff;
+      background: #0f766e; border: 1px solid #14b8a6; color: #fff;
       padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
-    .refresh-btn:active { background: rgba(255,255,255,0.25); }
+    .refresh-btn:active { background: #115e59; }
 
     .container { padding: 12px; max-width: 600px; margin: 0 auto; }
     .tab-content { display: none; }
@@ -46,10 +46,10 @@
     .card {
       background: var(--card); border-radius: 14px; padding: 14px;
       margin-bottom: 12px; border: 1px solid var(--border);
-      box-shadow: 0 1px 4px rgba(28,69,135,0.05);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
-    .card-title { font-size: 14px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+    .card-title { font-size: 14px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 6px; }
     .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 20px; white-space: nowrap; }
     .badge-green { background: var(--green-bg); color: var(--green); }
     .badge-red { background: var(--red-bg); color: var(--red); }
@@ -59,13 +59,13 @@
     .big-num { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; color: var(--text); }
     .sub-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-    .mini-box { background: #f8fafc; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); }
+    .mini-box { background: #f9fafb; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); }
     .mini-label { font-size: 11px; color: var(--muted); }
     .mini-val { font-size: 14px; font-weight: 700; margin-top: 2px; color: var(--text); }
 
     .list-item {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 0; border-bottom: 1px solid #eef2f6; gap: 8px;
+      padding: 10px 0; border-bottom: 1px solid #f3f4f6; gap: 8px;
     }
     .list-item:last-child { border-bottom: none; padding-bottom: 0; }
     .item-main { flex: 1; min-width: 0; }
@@ -80,10 +80,10 @@
 
     .month-select {
       padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border);
-      font-size: 12px; font-weight: 600; background: #f8fafc; color: var(--primary);
+      font-size: 12px; font-weight: 600; background: #f9fafb; color: var(--text);
     }
 
-    .progress-wrap { background: #e2e8f0; height: 8px; border-radius: 6px; overflow: hidden; margin: 8px 0; }
+    .progress-wrap { background: #e5e7eb; height: 8px; border-radius: 6px; overflow: hidden; margin: 8px 0; }
     .progress-bar { background: var(--primary); height: 100%; transition: width 0.4s; }
 
     .btn-action {
@@ -92,25 +92,25 @@
       display: flex; align-items: center; justify-content: center; gap: 8px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-dark { background: #0f172a; color: #fff; }
-    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+    .btn-dark { background: #111827; color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-action:disabled { opacity: 0.6; }
 
     textarea, input[type="number"] {
       width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
-      font-size: 13px; margin-top: 6px; background: #f8fafc;
+      font-size: 13px; margin-top: 6px; background: #f9fafb;
     }
 
     .nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
       border-top: 1px solid var(--border); display: flex; height: 64px; z-index: 30;
-      box-shadow: 0 -2px 8px rgba(15,23,42,0.04);
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
     }
     .nav-item {
       flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
       font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; gap: 3px;
     }
-    .nav-item.active { color: var(--primary); background: #f8fafc; }
+    .nav-item.active { color: var(--primary); background: #f0fdfa; }
     .nav-icon { font-size: 19px; }
 
     .loader { text-align: center; padding: 30px; color: var(--muted); font-size: 13px; }
@@ -129,7 +129,6 @@
 <div class="container">
   <div id="loader" class="loader">Синхронизация с таблицей...</div>
 
-  <!-- ВКЛАДКА 1: ПОРТФЕЛЬ -->
   <div id="tab-portfolio" class="tab-content">
     <div class="card">
       <div class="card-header">
@@ -195,7 +194,6 @@
     </div>
   </div>
 
-  <!-- ВКЛАДКА 2: ПЛАН И ВЫЧЕТ -->
   <div id="tab-plan" class="tab-content">
     <div class="card">
       <div class="card-header">
@@ -223,7 +221,6 @@
     </div>
   </div>
 
-  <!-- ВКЛАДКА 3: АКЦИИ И ГОЛУБЫЕ ФИШКИ -->
   <div id="tab-stocks" class="tab-content">
     <div class="card">
       <div class="card-header">
@@ -235,8 +232,8 @@
 
     <div class="card">
       <div class="card-header">
-        <span class="card-title">💎 Голубые фишки в просадке (MOEX)</span>
-        <span id="blueChipsCount" class="badge badge-blue">0</span>
+        <span class="card-title">💎 Все голубые фишки (MOEX)</span>
+        <span id="blueChipsCount" class="badge badge-blue">15</span>
       </div>
       <div id="blueChipsList"><div class="item-sub">Загрузка котировок Мосбиржи...</div></div>
     </div>
@@ -250,7 +247,6 @@
     </div>
   </div>
 
-  <!-- ВКЛАДКА 4: ИИ-ПУЛЬТ -->
   <div id="tab-control" class="tab-content">
     <div class="card">
       <div class="card-header"><span class="card-title">⚡ Управление таблицей</span></div>
@@ -276,7 +272,7 @@
 </div>
 
 <script>
-  const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxkMGRHJdp1OSuKdgISVvu_d2FtNtiAxU6VHu_21bYnAo_4neTC0JvGQafVl6O4tX3ZGA/exec';
+  const GAS_API_URL = 'https://google.com';
   let appData = null;
 
   const nowInit = new Date();
@@ -348,7 +344,6 @@
     const cb = document.getElementById('cacheBadge');
     cb.innerText = appData.fromCache ? '⚡ КЭШ' : '🔄 LIVE';
 
-    // 1. ИИС-3
     const iis = appData.iis3;
     document.getElementById('iis3Total').innerText = fmtRub(iis.total);
     document.getElementById('iis3Bonds').innerText = fmtRub(iis.bonds);
@@ -357,7 +352,6 @@
     iisBadge.innerText = (iis.profitRub >= 0 ? '+' : '') + fmtRub(iis.profitRub) + ' (' + iis.profitPct + '%)';
     iisBadge.className = 'badge ' + (iis.profitRub >= 0 ? 'badge-green' : 'badge-red');
 
-    // 2. Брокерский счёт
     const br = appData.broker;
     document.getElementById('brokerTotal').innerText = fmtRub(br.total);
     document.getElementById('brokerStocks').innerText = fmtRub(br.stocks);
@@ -366,7 +360,6 @@
     brBadge.innerText = (br.profitRub >= 0 ? '+' : '') + fmtRub(br.profitRub) + ' (' + br.profitPct + '%)';
     brBadge.className = 'badge ' + (br.profitRub >= 0 ? 'badge-green' : 'badge-red');
 
-    // 3. План из журнала
     const mp = appData.monthlyPlan || { deposit: 0, coupons: 0, totalSpent: 0, items: [] };
     document.getElementById('planInflow').innerText = fmtRub((mp.deposit || 0) + (mp.coupons || 0));
     document.getElementById('planOutflow').innerText = fmtRub(mp.totalSpent || 0);
@@ -388,7 +381,6 @@
       `).join('');
     }
 
-    // 4. Радар скидки
     const tlList = document.getElementById('trafficList');
     document.getElementById('trafficCount').innerText = appData.trafficLight.length;
     if (appData.trafficLight.length === 0) {
@@ -408,148 +400,81 @@
       `).join('');
     }
 
-    // 5. Резерв ОФЗ
     document.getElementById('ofzReserveTotal').innerText = fmtRub(appData.ofzReserve.total);
-    const resList = document.getElementById('ofzReserveList');
-    if (appData.ofzReserve.items.length === 0) {
-      resList.innerHTML = '<div class="item-sub">Резерв пуст</div>';
-    } else {
-      resList.innerHTML = appData.ofzReserve.items.map(r => `
-        <div class="list-item">
-          <div class="item-main"><div class="item-name">${r.name}</div></div>
-          <div class="item-right"><strong>${fmtRub(r.total)}</strong></div>
-        </div>
-      `).join('');
-    }
-
-    // 6. Налоговый вычет
-    const tax = appData.taxDeduction;
-    document.getElementById('tax2026In').innerText = fmtRub(tax.contributed2026);
-    document.getElementById('tax2026Refund').innerText = fmtRub(tax.refund2026);
-    document.getElementById('tax2027In').innerText = fmtRub(tax.contributed2027) + ' / ' + fmtRub(tax.limit2027);
-    document.getElementById('tax2027Refund').innerText = fmtRub(tax.refund2027);
-    const pctTax = Math.min(100, Math.round((tax.contributed2027 / tax.limit2027) * 100));
-    document.getElementById('taxProgressBar').style.width = pctTax + '%';
-
-    // 7. Облигации корзины
-    document.getElementById('watchlistContainer').innerHTML = appData.watchlist.map(w => `
-      <div class="list-item">
-        <div class="item-main">
-          <div class="item-name">${w.name} (${w.ticker})</div>
-          <div class="item-sub">Рынок: ${w.curPrice} ₽ • Цель: ${w.targetPrice} ₽ • ${w.signal}</div>
-        </div>
-        <div class="item-right">
-          <a class="buy-link" href="${w.link}" target="_blank">Открыть</a>
-        </div>
-      </div>
-    `).join('');
-
-    // 8. Вкладка АКЦИИ: Просадки от 7%
-    const ddList = document.getElementById('stocksDrawdownList');
-    document.getElementById('stocksDrawdownCount').innerText = appData.drawdowns.length;
-    if (appData.drawdowns.length === 0) {
-      ddList.innerHTML = '<div class="item-sub">Нет акций в просадке от 7%</div>';
-    } else {
-      ddList.innerHTML = appData.drawdowns.map(d => `
-        <div class="list-item">
-          <div class="item-main">
-            <div class="item-name">${d.name} (${d.ticker})</div>
-            <div class="item-sub">${d.account} • Ср: ${d.avgPrice} ₽ → Тек: ${d.curPrice} ₽</div>
-          </div>
-          <div class="item-right">
-            <span class="badge badge-red">${d.profitPct}%</span>
-            <div class="item-sub">${fmtRub(d.profitRub)}</div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // 9. Вкладка АКЦИИ: Голубые фишки в просадке
-    const bcList = document.getElementById('blueChipsList');
-    const blueChips = appData.blueChipsDrawdown || [];
-    document.getElementById('blueChipsCount').innerText = blueChips.length;
-    if (blueChips.length === 0) {
-      bcList.innerHTML = '<div class="item-sub">Нет голубых фишек в просадке от целевых уровней</div>';
-    } else {
-      bcList.innerHTML = blueChips.map(b => `
-        <div class="list-item">
-          <div class="item-main">
-            <div class="item-name">${b.name} (${b.ticker})</div>
-            <div class="item-sub">Цена: ${b.price} ₽ • Цель: ${b.target} ₽</div>
-          </div>
-          <div class="item-right">
-            <span class="badge badge-red">${b.discountPct}%</span><br>
-            <a class="buy-link" href="${b.link}" target="_blank">Купить</a>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // 10. Вкладка АКЦИИ: Все мои акции
-    const msList = document.getElementById('myStocksList');
-    const myStocks = appData.myStocks || [];
-    document.getElementById('myStocksCount').innerText = myStocks.length;
-    if (myStocks.length === 0) {
-      msList.innerHTML = '<div class="item-sub">В портфеле нет акций</div>';
-    } else {
-      msList.innerHTML = myStocks.map(s => `
-        <div class="list-item">
-          <div class="item-main">
-            <div class="item-name">${s.name} (${s.ticker})</div>
-            <div class="item-sub">${s.account} • ${s.qty} шт. • Ср: ${s.avgPrice} ₽ → ${s.curPrice} ₽</div>
-          </div>
-          <div class="item-right">
-            <strong>${fmtRub(s.total)}</strong><br>
-            <span class="badge ${s.profitRub >= 0 ? 'badge-green' : 'badge-red'}">${s.profitRub >= 0 ? '+' : ''}${s.profitPct}%</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    recalcBudget();
-  }
-
-  function recalcBudget() {
-    const sum = parseFloat(document.getElementById('calcInput').value) || 0;
-    const taxBack = Math.round(Math.min(sum, 400000) * 0.13);
-    const ratio = (sum / 20000).toFixed(2);
-    document.getElementById('calcResult').innerHTML =
-      `<span>Множитель плана: <strong>×${ratio}</strong></span><span>Вычет 13%: <strong style="color:var(--green)">+${fmtRub(taxBack)}</strong></span>`;
-  }
-
-  async function runRemoteAction(act, btn) {
-    const statusEl = document.getElementById('actionStatus');
-    btn.disabled = true;
-    statusEl.innerText = 'Выполнение команды...';
-    try {
-      const res = await callApi({ action: act });
-      statusEl.innerText = res.message || 'Готово';
-      if (res.data) { appData = res.data; renderDashboard(); }
-    } catch (e) {
-      statusEl.innerText = 'Ошибка: ' + e.message;
-    } finally {
-      btn.disabled = false;
-    }
-  }
-
-  async function sendJsonCmd(btn) {
-    const cmd = document.getElementById('jsonCmdInput').value.trim();
-    if (!cmd) return;
-    const statusEl = document.getElementById('actionStatus');
-    btn.disabled = true;
-    statusEl.innerText = 'Отправка команды...';
-    try {
-      const res = await callApi({ action: 'executeJson', cmd: cmd });
-      statusEl.innerText = res.message || 'Выполнено';
-      await loadData(true);
-    } catch (e) {
-      statusEl.innerText = 'Ошибка: ' + e.message;
-    } finally {
-      btn.disabled = false;
-    }
-  }
-
-  window.addEventListener('DOMContentLoaded', () => loadData(false));
-</script>
-</body>
-</html>
+const resList = document.getElementById('ofzReserveList');
+if (appData.ofzReserve.items.length === 0) {
+resList.innerHTML = 'Резерв пуст';
+} else {
+resList.innerHTML = appData.ofzReserve.items.map(r => <div class="list-item"> <div class="item-main"><div class="item-name">${r.name}</div></div> <div class="item-right"><strong>${fmtRub(r.total)}</strong></div> </div>).join('');
+}
+const tax = appData.taxDeduction;
+document.getElementById('tax2026In').innerText = fmtRub(tax.contributed2026);
+document.getElementById('tax2026Refund').innerText = fmtRub(tax.refund2026);
+document.getElementById('tax2027In').innerText = fmtRub(tax.contributed2027) + ' / ' + fmtRub(tax.limit2027);
+document.getElementById('tax2027Refund').innerText = fmtRub(tax.refund2027);
+const pctTax = Math.min(100, Math.round((tax.contributed2027 / tax.limit2027) * 100));
+document.getElementById('taxProgressBar').style.width = pctTax + '%';
+document.getElementById('watchlistContainer').innerHTML = appData.watchlist.map(w => <div class="list-item"> <div class="item-main"> <div class="item-name">${w.name} (${w.ticker})</div> <div class="item-sub">Рынок: ${w.curPrice} ₽ • Цель: ${w.targetPrice} ₽ • ${w.signal}</div> </div> <div class="item-right"> <a class="buy-link" href="${w.link}" target="_blank">Открыть</a> </div> </div>).join('');
+const ddList = document.getElementById('stocksDrawdownList');
+document.getElementById('stocksDrawdownCount').innerText = appData.drawdowns.length;
+if (appData.drawdowns.length === 0) {
+ddList.innerHTML = 'Нет акций в просадке от 7%';
+} else {
+ddList.innerHTML = appData.drawdowns.map(d => <div class="list-item"> <div class="item-main"> <div class="item-name">${d.name} (${d.ticker})</div> <div class="item-sub">${d.account} • Ср: ${d.avgPrice} ₽ → Тек: ${d.curPrice} ₽</div> </div> <div class="item-right"> <span class="badge badge-red">${d.profitPct}%</span> <div class="item-sub">${fmtRub(d.profitRub)}</div> </div> </div>).join('');
+}
+const bcList = document.getElementById('blueChipsList');
+const blueChips = appData.blueChipsList || [];
+document.getElementById('blueChipsCount').innerText = blueChips.length;
+if (blueChips.length === 0) {
+bcList.innerHTML = 'Нет данных от Мосбиржи';
+} else {
+bcList.innerHTML = blueChips.map(b => <div class="list-item"> <div class="item-main"> <div class="item-name">${b.name} (${b.ticker})</div> <div class="item-sub">Рынок: ${b.price > 0 ? b.price + ' ₽' : '—'} • Цель: ${b.target} ₽</div> </div> <div class="item-right"> <span class="badge ${b.isBelowTarget ? 'badge-green' : 'badge-amber'}">${b.diffPct > 0 ? '+' : ''}${b.diffPct}%</span><br> <a class="buy-link" href="${b.link}" target="_blank">Открыть</a> </div> </div>).join('');
+}
+const msList = document.getElementById('myStocksList');
+const myStocks = appData.myStocks || [];
+document.getElementById('myStocksCount').innerText = myStocks.length;
+if (myStocks.length === 0) {
+msList.innerHTML = 'В портфеле нет акций';
+} else {
+msList.innerHTML = myStocks.map(s => <div class="list-item"> <div class="item-main"> <div class="item-name">${s.name} (${s.ticker})</div> <div class="item-sub">${s.account} • ${s.qty} шт. • Ср: ${s.avgPrice} ₽ → ${s.curPrice} ₽</div> </div> <div class="item-right"> <strong>${fmtRub(s.total)}</strong><br> <span class="badge ${s.profitRub >= 0 ? 'badge-green' : 'badge-red'}">${s.profitRub >= 0 ? '+' : ''}${s.profitPct}%</span> </div> </div>).join('');
+}
+recalcBudget();
+}
+function recalcBudget() {
+const sum = parseFloat(document.getElementById('calcInput').value) || 0;
+const taxBack = Math.round(Math.min(sum, 400000) * 0.13);
+const ratio = (sum / 20000).toFixed(2);
+document.getElementById('calcResult').innerHTML =
+<span>Множитель плана: <strong>×${ratio}</strong></span><span>Вычет 13%: <strong style="color:var(--green)">+${fmtRub(taxBack)}</strong></span>;
+}
+async function runRemoteAction(act, btn) {
+const statusEl = document.getElementById('actionStatus');
+btn.disabled = true;
+statusEl.innerText = 'Выполнение команды...';
+try {
+const res = await callApi({ action: act });
+statusEl.innerText = res.message || 'Готово';
+if (res.data) { appData = res.data; renderDashboard(); }
+} catch (e) {
+statusEl.innerText = 'Ошибка: ' + e.message;
+} finally {
+btn.disabled = false;
+}
+}
+async function sendJsonCmd(btn) {
+const cmd = document.getElementById('jsonCmdInput').value.trim();
+if (!cmd) return;
+const statusEl = document.getElementById('actionStatus');
+btn.disabled = true;
+statusEl.innerText = 'Отправка команды...';
+try {
+const res = await callApi({ action: 'executeJson', cmd: cmd });
+statusEl.innerText = res.message || 'Выполнено';
+await loadData(true);
+} catch (e) {
+statusEl.innerText = 'Ошибка: ' + e.message;
+} finally {
+btn.disabled = false;
+}
+}
+window.addEventListener('DOMContentLoaded', () => loadData(false));
