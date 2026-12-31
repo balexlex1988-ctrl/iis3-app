@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0A131F">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>ИИС-3 Пульт v17</title>
+  <title>ИИС-3 Пульт v18</title>
   <style>
     :root {
       --bg-main: #0A131F;
@@ -622,11 +622,9 @@
       <div class="card">
         <div class="card-header">
           <span class="card-title">Сканер 15 голубых фишек MOEX</span>
-          <span class="pill" id="blueChipsPill">MOEX ISS</span>
+          <span class="pill" id="blueChipsPill">15 бумаг</span>
         </div>
-        <div id="blueChipsList">
-          <div class="empty-state">Загрузка котировок Мосбиржи...</div>
-        </div>
+        <div id="blueChipsList"></div>
       </div>
     </section>
 
@@ -690,25 +688,34 @@
     var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxkMGRHJdp1OSuKdgISVvu_d2FtNtiAxU6VHu_21bYnAo_4neTC0JvGQafVl6O4tX3ZGA/exec";
 
     var BLUE_CHIPS_META = [
-      { ticker: "SBER", name: "Сбербанк" },
-      { ticker: "LKOH", name: "ЛУКОЙЛ" },
-      { ticker: "GAZP", name: "Газпром" },
-      { ticker: "NVTK", name: "НОВАТЭК" },
-      { ticker: "ROSN", name: "Роснефть" },
-      { ticker: "YDEX", name: "Яндекс" },
-      { ticker: "T", name: "Т-Технологии" },
-      { ticker: "GMKN", name: "Норникель" },
-      { ticker: "PLZL", name: "Полюс" },
-      { ticker: "TATN", name: "Татнефть" },
-      { ticker: "CHMF", name: "Северсталь" },
-      { ticker: "MGNT", name: "Магнит" },
-      { ticker: "MTSS", name: "МТС" },
-      { ticker: "MOEX", name: "Мосбиржа" },
-      { ticker: "OZON", name: "Озон" }
+      { ticker: "SBER", name: "Сбербанк", sector: "Финансы" },
+      { ticker: "LKOH", name: "ЛУКОЙЛ", sector: "Нефть и газ" },
+      { ticker: "GAZP", name: "Газпром", sector: "Нефть и газ" },
+      { ticker: "NVTK", name: "НОВАТЭК", sector: "Нефть и газ" },
+      { ticker: "ROSN", name: "Роснефть", sector: "Нефть и газ" },
+      { ticker: "YDEX", name: "Яндекс", sector: "IT и технологии" },
+      { ticker: "T", name: "Т-Технологии", sector: "Финансы" },
+      { ticker: "GMKN", name: "Норникель", sector: "Металлы и добыча" },
+      { ticker: "PLZL", name: "Полюс", sector: "Золотодобыча" },
+      { ticker: "TATN", name: "Татнефть", sector: "Нефть и газ" },
+      { ticker: "CHMF", name: "Северсталь", sector: "Металлургия" },
+      { ticker: "MGNT", name: "Магнит", sector: "Ритейл" },
+      { ticker: "MTSS", name: "МТС", sector: "Телеком" },
+      { ticker: "MOEX", name: "Мосбиржа", sector: "Финансы" },
+      { ticker: "OZON", name: "Озон", sector: "E-commerce" }
     ];
 
     var appData = null;
-    var fallbackMoexChips = [];
+    var fallbackMoexChips = BLUE_CHIPS_META.map(function(meta) {
+      return {
+        ticker: meta.ticker,
+        name: meta.name,
+        curPrice: null,
+        changePct: 0,
+        signal: meta.sector + " • TQBR",
+        link: "https://www.tbank.ru/invest/stocks/" + encodeURIComponent(meta.ticker) + "/"
+      };
+    });
     var currentFilter = "all";
     var isGasEmbedded = (typeof google !== "undefined" && google.script && google.script.run);
 
@@ -790,10 +797,10 @@
 
     function fetchDirectMoexBlueChips() {
       var url = "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities,marketdata";
-      return fetchWithTimeout(url, {}, 12000)
+      return fetchWithTimeout(url, {}, 8000)
         .then(function(res) { return res.ok ? res.json() : null; })
         .then(function(json) {
-          if (!json || !json.securities || !json.marketdata) return [];
+          if (!json || !json.securities || !json.marketdata) return null;
           var secCols = json.securities.columns;
           var secRows = json.securities.data;
           var mdCols = json.marketdata.columns;
@@ -825,25 +832,14 @@
             return {
               ticker: meta.ticker,
               name: meta.name || s.shortName || meta.ticker,
-              curPrice: price !== null && price !== undefined ? price : "—",
+              curPrice: price !== null && price !== undefined ? price : null,
               changePct: chg,
-              signal: "MOEX ISS • TQBR",
+              signal: meta.sector + " • MOEX",
               link: "https://www.tbank.ru/invest/stocks/" + encodeURIComponent(meta.ticker) + "/"
             };
           });
         })
-        .catch(function() {
-          return BLUE_CHIPS_META.map(function(meta) {
-            return {
-              ticker: meta.ticker,
-              name: meta.name,
-              curPrice: "Т-Инвест ↗",
-              changePct: 0,
-              signal: "Голубая фишка MOEX",
-              link: "https://www.tbank.ru/invest/stocks/" + encodeURIComponent(meta.ticker) + "/"
-            };
-          });
-        });
+        .catch(function() { return null; });
     }
 
     function callBackend(action, payload) {
@@ -901,6 +897,8 @@
       var btn = document.getElementById("btnRefresh");
       if (btn) btn.classList.add("loading");
       document.getElementById("activePeriodLabel").textContent = "Синхронизация...";
+
+      renderStocks();
 
       fetchDirectMoexBlueChips().then(function(chips) {
         if (chips && chips.length) {
@@ -1124,32 +1122,51 @@
         }).join("");
       }
 
+      var myHoldingsMap = {};
+      if (appData && appData.myStocks) {
+        appData.myStocks.forEach(function(s) {
+          if (s.ticker) myHoldingsMap[s.ticker] = s;
+        });
+      }
+
       var backendChips = (appData && appData.blueChipsList && appData.blueChipsList.length) ? appData.blueChipsList : fallbackMoexChips;
-      document.getElementById("blueChipsPill").textContent = backendChips.length ? (backendChips.length + " бумаг") : "MOEX ISS";
+      document.getElementById("blueChipsPill").textContent = backendChips.length + " бумаг";
 
       var chipsEl = document.getElementById("blueChipsList");
-      if (!backendChips.length) {
-        chipsEl.innerHTML = '<div class="empty-state">Загрузка котировок Мосбиржи...</div>';
-      } else {
-        chipsEl.innerHTML = backendChips.map(function(w) {
-          var ticker = w.ticker || "";
-          var price = w.curPrice !== undefined ? w.curPrice : w.price;
-          var chg = Number(w.changePct !== undefined ? w.changePct : 0);
-          var cls = chg >= 0 ? "pos-green" : "pos-red";
-          var url = w.link || w.url || ("https://www.tbank.ru/invest/stocks/" + encodeURIComponent(ticker) + "/");
-          return '<div class="item-row">' +
-            '<div class="item-main">' +
-              '<div class="item-title"><span>' + escapeHtml(w.name || ticker) + '</span> <span class="pill" style="font-size:10px;padding:2px 6px;">' + escapeHtml(ticker) + '</span></div>' +
-              '<div class="item-meta">' + escapeHtml(w.signal || "MOEX ISS • TQBR") + '</div>' +
-              '<a class="link-btn" href="' + url + '" target="_blank" rel="noopener">Открыть ' + escapeHtml(ticker) + ' ↗</a>' +
+      chipsEl.innerHTML = backendChips.map(function(w) {
+        var ticker = w.ticker || "";
+        var held = myHoldingsMap[ticker];
+        var price = (w.curPrice !== null && w.curPrice !== undefined) ? w.curPrice : (held ? held.curPrice : null);
+        var chg = (w.curPrice !== null && w.curPrice !== undefined)
+          ? Number(w.changePct || 0)
+          : (held ? Number(held.profitPct || 0) : null);
+        var cls = (chg !== null && chg >= 0) ? "pos-green" : "pos-red";
+        var url = w.link || w.url || ("https://www.tbank.ru/invest/stocks/" + encodeURIComponent(ticker) + "/");
+
+        var rightPriceHtml = (typeof price === "number")
+          ? formatRub(price, price < 10 ? 4 : 2)
+          : '<span style="font-size:12px;color:var(--text-secondary);">Мосбиржа</span>';
+
+        var rightSubHtml = (chg !== null)
+          ? ('<div class="item-meta ' + cls + '">' + (held && w.curPrice === null ? "Портф: " : "") + formatPct(chg) + '</div>')
+          : '<div class="item-meta">TQBR</div>';
+
+        return '<div class="item-row">' +
+          '<div class="item-main">' +
+            '<div class="item-title">' +
+              '<span>' + escapeHtml(w.name || ticker) + '</span>' +
+              '<span class="pill" style="font-size:10px;padding:2px 6px;">' + escapeHtml(ticker) + '</span>' +
+              (held ? '<span class="pill green" style="font-size:10px;padding:2px 6px;">В портфеле</span>' : '') +
             '</div>' +
-            '<div class="item-right">' +
-              '<div class="item-price">' + (typeof price === "number" ? formatRub(price, price < 10 ? 4 : 2) : escapeHtml(String(price))) + '</div>' +
-              '<div class="item-meta ' + cls + '">' + formatPct(chg) + '</div>' +
-            '</div>' +
-          '</div>';
-        }).join("");
-      }
+            '<div class="item-meta">' + escapeHtml(w.signal || "Голубая фишка MOEX") + '</div>' +
+            '<a class="link-btn" href="' + url + '" target="_blank" rel="noopener">Открыть в Т-Инвестициях ↗</a>' +
+          '</div>' +
+          '<div class="item-right">' +
+            '<div class="item-price">' + rightPriceHtml + '</div>' +
+            rightSubHtml +
+          '</div>' +
+        '</div>';
+      }).join("");
     }
 
     function runPreset(fnName) {
