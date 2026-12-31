@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0A131F">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>ИИС-3 Пульт v15</title>
+  <title>ИИС-3 Пульт v16</title>
   <style>
     :root {
       --bg-main: #0A131F;
@@ -1166,13 +1166,11 @@
 
       callBackend("executeJson", { jsonText: input })
         .then(function(result) {
-          out.textContent = "✅ Ответ сервера:
-" + result;
+          out.textContent = "✅ Ответ сервера:\n" + result;
           loadData();
         })
         .catch(function(err) {
-          out.textContent = "❌ Ошибка:
-" + (err && err.message ? err.message : String(err));
+          out.textContent = "❌ Ошибка:\n" + (err && err.message ? err.message : String(err));
         })
         .finally(function() {
           btn.disabled = false;
@@ -1182,12 +1180,13 @@
 
     function escapeHtml(str) {
       if (str === null || str === undefined) return "";
+      var sq = String.fromCharCode(39);
       return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+        .split("&").join("&amp;")
+        .split("<").join("&lt;")
+        .split(">").join("&gt;")
+        .split('"').join("&quot;")
+        .split(sq).join("&#039;");
     }
 
     function initApp() {
