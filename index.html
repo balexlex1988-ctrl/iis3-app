@@ -3,30 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0B1120">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="theme-color" content="#0A131F">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>ИИС-3 Пульт</title>
+  <title>ИИС-3 Пульт v9</title>
   <style>
     :root {
-      --bg-main: #0B1120;
-      --bg-card: #131C31;
-      --bg-card-elevated: #1A2540;
-      --border: #243252;
-      --text-primary: #F1F5F9;
-      --text-secondary: #94A3B8;
-      --text-muted: #64748B;
-      --accent: #38BDF8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --green: #10B981;
-      --green-soft: rgba(16, 185, 129, 0.14);
-      --red: #F43F5E;
-      --red-soft: rgba(244, 63, 94, 0.14);
-      --amber: #F59E0B;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --purple: #8B5CF6;
+      /* Новая контрастная палитра: графит + изумрудно-бирюзовый + тёплый янтарь */
+      --bg-main: #0A131F;
+      --bg-card: #111F33;
+      --bg-card-elevated: #172A45;
+      --border: #233B5E;
+      --text-primary: #F8FAFC;
+      --text-secondary: #9BB0CC;
+      --text-muted: #647C9C;
+      --accent: #2DD4BF;
+      --accent-2: #0EA5E9;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --red: #FB7185;
+      --red-soft: rgba(251, 113, 133, 0.15);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --purple: #A78BFA;
       --radius: 16px;
-      --nav-height: 68px;
+      --nav-height: 70px;
     }
 
     * {
@@ -38,22 +43,24 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #132844 0%, var(--bg-main) 55%);
       background-color: var(--bg-main);
       color: var(--text-primary);
       line-height: 1.45;
-      padding-bottom: calc(var(--nav-height) + 20px);
+      padding-bottom: calc(var(--nav-height) + 22px);
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 17, 32, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(10, 19, 31, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 13px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -66,17 +73,17 @@
     }
 
     .brand-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #0284C7, #38BDF8);
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2DD4BF, #0EA5E9);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
       font-size: 14px;
-      color: #0B1120;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+      color: #06101C;
+      box-shadow: 0 4px 14px rgba(45, 212, 191, 0.3);
     }
 
     .brand-title {
@@ -87,7 +94,8 @@
 
     .brand-sub {
       font-size: 11px;
-      color: var(--text-secondary);
+      color: var(--accent);
+      font-weight: 500;
     }
 
     .header-actions {
@@ -97,18 +105,18 @@
     }
 
     .btn-icon {
-      background: var(--bg-card);
+      background: var(--bg-card-elevated);
       border: 1px solid var(--border);
       color: var(--text-primary);
       border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 13px;
+      padding: 8px 12px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.1s ease, background 0.15s ease;
+      transition: transform 0.1s ease, border-color 0.15s ease;
     }
 
     .btn-icon:active {
@@ -116,7 +124,7 @@
     }
 
     .btn-icon.loading svg {
-      animation: spin 0.9s linear infinite;
+      animation: spin 0.85s linear infinite;
     }
 
     @keyframes spin {
@@ -149,6 +157,7 @@
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
     }
 
     .card-header {
@@ -156,23 +165,25 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
+      gap: 8px;
     }
 
     .card-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text-primary);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
 
     .pill {
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
+      white-space: nowrap;
     }
 
     .pill.green { background: var(--green-soft); color: var(--green); }
@@ -189,7 +200,7 @@
     .kpi-box {
       background: var(--bg-card-elevated);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 12px;
     }
 
@@ -213,18 +224,19 @@
     }
 
     .alloc-bar {
-      height: 10px;
+      height: 11px;
       border-radius: 999px;
       background: var(--bg-main);
       overflow: hidden;
       display: flex;
-      margin: 10px 0 8px;
+      margin: 10px 0 9px;
+      border: 1px solid var(--border);
     }
 
     .alloc-seg { height: 100%; transition: width 0.4s ease; }
     .seg-bond { background: var(--accent); }
     .seg-stock { background: var(--purple); }
-    .seg-cash { background: var(--green); }
+    .seg-cash { background: var(--amber); }
 
     .alloc-legend {
       display: flex;
@@ -256,7 +268,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-secondary);
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -265,9 +277,10 @@
     }
 
     .chip.active {
-      background: var(--accent);
-      color: #0B1120;
-      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101C;
+      border-color: transparent;
+      font-weight: 700;
     }
 
     .item-row {
@@ -275,7 +288,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 11px 0;
-      border-bottom: 1px solid rgba(36, 50, 82, 0.6);
+      border-bottom: 1px solid rgba(35, 59, 94, 0.65);
       gap: 10px;
     }
 
@@ -320,13 +333,13 @@
 
     .link-btn {
       display: inline-block;
-      margin-top: 4px;
+      margin-top: 5px;
       font-size: 11px;
       font-weight: 600;
       color: var(--accent);
       text-decoration: none;
       background: var(--accent-soft);
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
     }
 
@@ -341,14 +354,14 @@
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #0284C7, #10B981);
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
       border-radius: 999px;
       transition: width 0.5s ease;
     }
 
     textarea.json-input {
       width: 100%;
-      min-height: 120px;
+      min-height: 115px;
       background: var(--bg-main);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -367,15 +380,14 @@
 
     .btn-primary {
       width: 100%;
-      background: linear-gradient(135deg, #0284C7, #38BDF8);
-      color: #0B1120;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101C;
       border: none;
       border-radius: 12px;
       padding: 12px 16px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.15s ease;
     }
 
     .btn-primary:disabled {
@@ -388,17 +400,17 @@
       color: var(--text-primary);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 9px 11px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      text-align: left;
     }
 
     .preset-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
     }
 
     .console-out {
@@ -419,7 +431,7 @@
       left: 0;
       right: 0;
       height: var(--nav-height);
-      background: rgba(19, 28, 49, 0.94);
+      background: rgba(17, 31, 51, 0.96);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
@@ -441,7 +453,6 @@
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-      transition: color 0.15s ease;
     }
 
     .nav-item.active {
@@ -455,8 +466,8 @@
 
     .banner-warn {
       background: var(--amber-soft);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #FCD34D;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #FDE68A;
       padding: 10px 12px;
       border-radius: 12px;
       font-size: 12px;
@@ -466,7 +477,7 @@
 
     .empty-state {
       text-align: center;
-      padding: 20px 10px;
+      padding: 18px 10px;
       color: var(--text-muted);
       font-size: 13px;
     }
@@ -487,7 +498,7 @@
 
     table.cal-table td {
       padding: 8px 4px;
-      border-bottom: 1px solid rgba(36, 50, 82, 0.45);
+      border-bottom: 1px solid rgba(35, 59, 94, 0.5);
     }
 
     table.cal-table tr.total-row td {
@@ -562,7 +573,7 @@
         <div class="alloc-legend" id="allocLegend">
           <span><i class="legend-dot" style="background:var(--accent)"></i>Облигации: —</span>
           <span><i class="legend-dot" style="background:var(--purple)"></i>Акции: —</span>
-          <span><i class="legend-dot" style="background:var(--green)"></i>Кэш: —</span>
+          <span><i class="legend-dot" style="background:var(--amber)"></i>Кэш: —</span>
         </div>
       </div>
 
@@ -651,7 +662,7 @@
       </div>
     </section>
 
-    <!-- ВКЛАДКА 3: АКЦИИ (ПРОСАДКИ И BLUE CHIPS) -->
+    <!-- ВКЛАДКА 3: АКЦИИ -->
     <section id="tab-stocks" class="tab-pane">
       <div class="card">
         <div class="card-header">
@@ -743,12 +754,32 @@
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxkMGRHJdp1OSuKdgISVvu_d2FtNtiAxU6VHu_21bYnAo_4neTC0JvGQafVl6O4tX3ZGA/exec";
 
+    const BLUE_CHIPS_META = [
+      { ticker: "SBER", name: "Сбербанк" },
+      { ticker: "LKOH", name: "ЛУКОЙЛ" },
+      { ticker: "GAZP", name: "Газпром" },
+      { ticker: "NVTK", name: "НОВАТЭК" },
+      { ticker: "ROSN", name: "Роснефть" },
+      { ticker: "YDEX", name: "Яндекс" },
+      { ticker: "T", name: "Т-Технологии" },
+      { ticker: "GMKN", name: "Норникель" },
+      { ticker: "PLZL", name: "Полюс" },
+      { ticker: "TATN", name: "Татнефть" },
+      { ticker: "CHMF", name: "Северсталь" },
+      { ticker: "MGNT", name: "Магнит" },
+      { ticker: "MTSS", name: "МТС" },
+      { ticker: "MOEX", name: "Мосбиржа" },
+      { ticker: "OZON", name: "Озон" }
+    ];
+
     let appData = null;
+    let fallbackMoexChips = [];
     let currentFilter = "all";
 
     const isGasEmbedded = (typeof google !== "undefined" && google.script && google.script.run);
 
     function parseRub(str) {
+      if (typeof str === "number") return str;
       if (!str || typeof str !== "string") return 0;
       const cleaned = str.replace(/\s+/g, "").replace(",", ".").replace(/[^\d.-]/g, "");
       const num = parseFloat(cleaned);
@@ -783,6 +814,56 @@
       b.style.display = "block";
     }
 
+    async function fetchDirectMoexBlueChips() {
+      try {
+        const tickers = BLUE_CHIPS_META.map(b => b.ticker).join(",");
+        const url = "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities,marketdata&securities=" + encodeURIComponent(tickers);
+        const res = await fetch(url);
+        if (!res.ok) return [];
+        const json = await res.json();
+
+        const secCols = json.securities.columns;
+        const secRows = json.securities.data;
+        const mdCols = json.marketdata.columns;
+        const mdRows = json.marketdata.data;
+
+        const secMap = {};
+        secRows.forEach(r => {
+          const t = r[secCols.indexOf("SECID")];
+          secMap[t] = {
+            shortName: r[secCols.indexOf("SHORTNAME")],
+            prevPrice: r[secCols.indexOf("PREVPRICE")]
+          };
+        });
+
+        const mdMap = {};
+        mdRows.forEach(r => {
+          const t = r[mdCols.indexOf("SECID")];
+          mdMap[t] = {
+            last: r[mdCols.indexOf("LAST")],
+            changePct: r[mdCols.indexOf("LASTTOPREVPRICE")]
+          };
+        });
+
+        return BLUE_CHIPS_META.map(meta => {
+          const s = secMap[meta.ticker] || {};
+          const m = mdMap[meta.ticker] || {};
+          const price = (m.last !== null && m.last !== undefined) ? m.last : s.prevPrice;
+          const chg = (m.changePct !== null && m.changePct !== undefined) ? Number(m.changePct) : 0;
+          return {
+            ticker: meta.ticker,
+            name: meta.name || s.shortName || meta.ticker,
+            price: price !== null && price !== undefined ? price : "—",
+            changePct: chg,
+            signal: "MOEX ISS (прямая котировка)",
+            url: "https://www.tbank.ru/invest/stocks/" + encodeURIComponent(meta.ticker) + "/"
+          };
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
     async function callBackend(action, payload = {}) {
       if (isGasEmbedded) {
         return new Promise((resolve, reject) => {
@@ -796,12 +877,12 @@
         });
       }
 
-      if (!WEB_APP_URL || WEB_APP_URL.indexOf("script.google.com") === -1) {
-        throw new Error("Укажите действующий URL Google Apps Script Web App в константе WEB_APP_URL внутри index.html.");
-      }
-
       if (action === "getDashboard") {
-        const res = await fetch(WEB_APP_URL + "?action=getDashboard", { method: "GET" });
+        const sep = WEB_APP_URL.indexOf("?") === -1 ? "?" : "&";
+        const res = await fetch(WEB_APP_URL + sep + "action=getDashboard&_t=" + Date.now(), {
+          method: "GET",
+          cache: "no-store"
+        });
         if (!res.ok) throw new Error("Ошибка HTTP " + res.status);
         return await res.json();
       } else if (action === "executeJson") {
@@ -821,11 +902,19 @@
       btn.classList.add("loading");
       try {
         showBanner("");
-        const data = await callBackend("getDashboard");
-        appData = data;
+        const [data, moexDirect] = await Promise.all([
+          callBackend("getDashboard"),
+          fetchDirectMoexBlueChips()
+        ]);
+        appData = data || {};
+        fallbackMoexChips = moexDirect || [];
         renderAll();
       } catch (err) {
         showBanner("⚠️ " + err.message);
+        fallbackMoexChips = await fetchDirectMoexBlueChips();
+        if (fallbackMoexChips.length) {
+          renderStocks();
+        }
       } finally {
         btn.classList.remove("loading");
       }
@@ -860,7 +949,7 @@
         document.getElementById("allocLegend").innerHTML = `
           <span><i class="legend-dot" style="background:var(--accent)"></i>Облигации: ${bPct}%</span>
           <span><i class="legend-dot" style="background:var(--purple)"></i>Акции: ${sPct}%</span>
-          <span><i class="legend-dot" style="background:var(--green)"></i>Кэш: ${cPct}%</span>
+          <span><i class="legend-dot" style="background:var(--amber)"></i>Кэш: ${cPct}%</span>
         `;
       }
 
@@ -909,7 +998,7 @@
     }
 
     function renderPlanAndTax() {
-      const tax = appData.tax || {};
+      const tax = (appData && appData.tax) ? appData.tax : {};
       const pct = tax.pct2027 || 0;
       document.getElementById("taxPctPill").textContent = pct + "%";
       document.getElementById("taxProgressFill").style.width = pct + "%";
@@ -918,7 +1007,7 @@
       document.getElementById("taxLeft2027").textContent = tax.left2027 || "400 000 ₽";
       document.getElementById("taxIn2026").textContent = tax.in2026 || "0 ₽";
 
-      const radar = appData.radar || [];
+      const radar = (appData && appData.radar) ? appData.radar : [];
       document.getElementById("radarCountPill").textContent = radar.length;
       const radarEl = document.getElementById("radarList");
       if (!radar.length) {
@@ -934,7 +1023,7 @@
         `).join("");
       }
 
-      const buyList = appData.buyList || [];
+      const buyList = (appData && appData.buyList) ? appData.buyList : [];
       document.getElementById("buyListCountPill").textContent = buyList.length;
       const buyEl = document.getElementById("buyListContainer");
       if (!buyList.length) {
@@ -954,7 +1043,7 @@
         `).join("");
       }
 
-      const cal = appData.calendar || [];
+      const cal = (appData && appData.calendar) ? appData.calendar : [];
       const calBody = document.getElementById("calendarBody");
       if (!cal.length) {
         calBody.innerHTML = `<tr><td colspan="4" class="empty-state">Календарь выплат не заполнен</td></tr>`;
@@ -971,7 +1060,7 @@
     }
 
     function renderStocks() {
-      const dips = appData.stockDips || [];
+      const dips = (appData && appData.stockDips) ? appData.stockDips : [];
       document.getElementById("dipsCountPill").textContent = dips.length;
       const dipsEl = document.getElementById("stockDipsList");
       if (!dips.length) {
@@ -995,29 +1084,36 @@
         `).join("");
       }
 
-      const chips = appData.watchlist || appData.blueChips || [];
+      const backendChips = (appData && (appData.watchlist || appData.blueChips || appData.moexScanner || appData.scanner)) || [];
+      const chips = backendChips.length ? backendChips : fallbackMoexChips;
+      document.getElementById("blueChipsPill").textContent = chips.length ? (chips.length + " бумаг") : "MOEX ISS";
+
       const chipsEl = document.getElementById("blueChipsList");
       if (!chips.length) {
-        chipsEl.innerHTML = `<div class="empty-state">Данные сканера 15 голубых фишек появятся после обновления AI_Controller v8</div>`;
+        chipsEl.innerHTML = `<div class="empty-state">Не удалось загрузить котировки MOEX ISS</div>`;
       } else {
         chipsEl.innerHTML = chips.map(w => {
-          const chg = Number(w.changePct || 0);
+          const ticker = w.ticker || w.secid || "";
+          const chgRaw = w.changePct !== undefined ? w.changePct : (w.change !== undefined ? w.change : w.pct);
+          const chg = parseRub(chgRaw);
           const cls = chg >= 0 ? "pos-green" : "pos-red";
           const sign = chg > 0 ? "+" : "";
-          const url = w.url || ("https://www.tbank.ru/invest/stocks/" + encodeURIComponent(w.ticker) + "/");
+          const url = w.url || ("https://www.tbank.ru/invest/stocks/" + encodeURIComponent(ticker) + "/");
+          const priceStr = String(w.price || w.lastPrice || "—");
+          const hasRub = priceStr.indexOf("₽") !== -1 || priceStr === "—";
           return `
             <div class="item-row">
               <div class="item-main">
                 <div class="item-title">
-                  <span>${escapeHtml(w.name || w.ticker)}</span>
-                  <span class="pill" style="font-size:10px;padding:2px 6px;">${escapeHtml(w.ticker)}</span>
+                  <span>${escapeHtml(w.name || ticker)}</span>
+                  <span class="pill" style="font-size:10px;padding:2px 6px;">${escapeHtml(ticker)}</span>
                 </div>
-                <div class="item-meta">${escapeHtml(w.signal || w.note || "Котировка MOEX ISS")}</div>
-                <a class="link-btn" href="${url}" target="_blank" rel="noopener">Открыть ${escapeHtml(w.ticker)} ↗</a>
+                <div class="item-meta">${escapeHtml(w.signal || w.status || w.note || "MOEX ISS")}</div>
+                <a class="link-btn" href="${url}" target="_blank" rel="noopener">Открыть ${escapeHtml(ticker)} ↗</a>
               </div>
               <div class="item-right">
-                <div class="item-price">${escapeHtml(String(w.price || "—"))} ₽</div>
-                ${w.changePct !== undefined ? `<div class="item-meta ${cls}">${sign}${chg.toFixed(2)}%</div>` : ""}
+                <div class="item-price">${escapeHtml(priceStr)}${hasRub ? "" : " ₽"}</div>
+                ${chgRaw !== undefined && chgRaw !== null ? `<div class="item-meta ${cls}">${sign}${chg.toFixed(2)}%</div>` : ""}
               </div>
             </div>
           `;
@@ -1026,7 +1122,7 @@
     }
 
     function renderNews() {
-      const news = appData.news || [];
+      const news = (appData && appData.news) ? appData.news : [];
       document.getElementById("newsCountPill").textContent = news.length;
       const newsEl = document.getElementById("newsList");
       if (!news.length) {
