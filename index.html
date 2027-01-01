@@ -3,467 +3,300 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
   <meta name="theme-color" content="#0A131F">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>ИИС-3 Пульт v18</title>
+  <title>ИИС-3 Пульт v19</title>
   <style>
     :root {
       --bg-main: #0A131F;
-      --bg-card: #111F33;
-      --bg-card-elevated: #172A45;
-      --border: #233B5E;
-      --text-primary: #F8FAFC;
-      --text-secondary: #9BB0CC;
-      --text-muted: #647C9C;
-      --accent: #2DD4BF;
-      --accent-2: #0EA5E9;
-      --accent-soft: rgba(45, 212, 191, 0.14);
-      --green: #22C55E;
-      --green-soft: rgba(34, 197, 94, 0.15);
-      --red: #FB7185;
-      --red-soft: rgba(251, 113, 133, 0.15);
-      --amber: #FBBF24;
-      --amber-soft: rgba(251, 191, 36, 0.15);
-      --purple: #A78BFA;
-      --radius: 16px;
-      --nav-height: 70px;
+      --bg-gradient: linear-gradient(160deg, #0A131F 0%, #0D1F2D 55%, #091722 100%);
+      --card-bg: rgba(17, 32, 48, 0.94);
+      --card-border: rgba(45, 212, 191, 0.18);
+      --accent: #14B8A6;
+      --accent-bright: #2DD4BF;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --red: #F43F5E;
+      --red-soft: rgba(244, 63, 94, 0.16);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --blue: #38BDF8;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top right, #132844 0%, var(--bg-main) 55%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-gradient);
       background-color: var(--bg-main);
-      color: var(--text-primary);
-      line-height: 1.45;
-      padding-bottom: calc(var(--nav-height) + 22px);
-      overflow-x: hidden;
+      color: var(--text-main);
       min-height: 100vh;
+      padding-bottom: 84px;
+      line-height: 1.4;
     }
 
-    header {
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(10, 19, 31, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 13px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 12px 16px;
+      background: rgba(10, 19, 31, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #2DD4BF, #0EA5E9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 14px;
-      color: #06101C;
-      box-shadow: 0 4px 14px rgba(45, 212, 191, 0.3);
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #0D9488, #2DD4BF);
+      color: #042F2E; font-weight: 800; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
     }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.2px; }
+    .brand-sub { font-size: 11px; color: var(--accent-bright); }
 
-    .brand-title {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .btn-icon {
-      background: var(--bg-card-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
+    .btn-refresh {
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      border: 1px solid rgba(45, 212, 191, 0.35);
       border-radius: 10px;
       padding: 8px 12px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
+    .btn-refresh:active { transform: scale(0.97); }
 
-    .btn-icon:active {
-      transform: scale(0.96);
-    }
+    .container { max-width: 680px; margin: 0 auto; padding: 12px 14px; }
 
-    .btn-icon.loading svg {
-      animation: spin 0.85s linear infinite;
-    }
-
-    @keyframes spin {
-      100% { transform: rotate(360deg); }
-    }
-
-    main {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 14px 14px 24px;
-    }
-
-    .tab-pane {
+    .banner-warn {
       display: none;
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #FDE68A;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
     }
 
-    .tab-pane.active {
-      display: block;
-    }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       gap: 8px;
     }
 
     .card-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      color: var(--text-primary);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
     }
 
     .pill {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-bright);
       white-space: nowrap;
     }
 
-    .pill.green { background: var(--green-soft); color: var(--green); }
-    .pill.red { background: var(--red-soft); color: var(--red); }
-    .pill.amber { background: var(--amber-soft); color: var(--amber); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+    .stat-box {
+      background: rgba(10, 19, 31, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 12px;
+      padding: 11px;
     }
+    .stat-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+    .stat-val { font-size: 18px; font-weight: 800; }
+    .stat-sub { font-size: 11px; margin-top: 3px; font-weight: 600; }
 
-    .kpi-box {
-      background: var(--bg-card-elevated);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px;
-    }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .neu { color: var(--text-muted); }
 
-    .kpi-label {
-      font-size: 11px;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
-    }
-
-    .kpi-val {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text-primary);
-      word-break: break-word;
-    }
-
-    .kpi-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .alloc-bar {
-      height: 11px;
+    .bar-wrap {
+      height: 10px;
       border-radius: 999px;
-      background: var(--bg-main);
+      background: rgba(148, 163, 184, 0.16);
       overflow: hidden;
       display: flex;
-      margin: 10px 0 9px;
-      border: 1px solid var(--border);
+      margin: 8px 0;
     }
+    .bar-seg { height: 100%; transition: width 0.3s ease; }
 
-    .alloc-seg { height: 100%; }
-    .seg-bond { background: var(--accent); }
-    .seg-stock { background: var(--purple); }
-    .seg-cash { background: var(--amber); }
-
-    .alloc-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 12px;
-      color: var(--text-secondary);
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      font-size: 11px; color: var(--text-muted);
     }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
 
-    .legend-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-right: 5px;
-    }
-
-    .chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-    }
-    .chips::-webkit-scrollbar { display: none; }
-
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
     .chip {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 6px 13px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--text-muted);
       border-radius: 999px;
+      padding: 6px 11px;
       font-size: 12px;
       font-weight: 600;
-      white-space: nowrap;
       cursor: pointer;
+      white-space: nowrap;
     }
-
     .chip.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #06101C;
-      border-color: transparent;
-      font-weight: 700;
+      background: var(--accent-soft);
+      border-color: var(--accent-bright);
+      color: var(--accent-bright);
     }
 
     .item-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 11px 0;
-      border-bottom: 1px solid rgba(35, 59, 94, 0.65);
+      align-items: flex-start;
       gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }
+    .item-row:last-child { border-bottom: none; padding-bottom: 2px; }
 
-    .item-row:last-child {
-      border-bottom: none;
-      padding-bottom: 2px;
-    }
+    .item-main { flex: 1; min-width: 0; }
+    .item-name { font-size: 14px; font-weight: 700; color: var(--text-main); word-break: break-word; }
+    .item-meta { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+    .item-right { text-align: right; flex-shrink: 0; }
+    .item-price { font-size: 14px; font-weight: 800; }
+    .item-sub { font-size: 11px; margin-top: 2px; font-weight: 600; }
 
-    .item-main {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .item-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .item-meta {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .item-right {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .item-price {
-      font-size: 14px;
+    .badge {
+      display: inline-block;
+      font-size: 10px;
       font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-left: 5px;
+      vertical-align: middle;
     }
-
-    .pos-green { color: var(--green); }
-    .pos-red { color: var(--red); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-teal { background: var(--accent-soft); color: var(--accent-bright); }
 
     .link-btn {
       display: inline-block;
-      margin-top: 5px;
+      margin-top: 6px;
       font-size: 11px;
       font-weight: 600;
-      color: var(--accent);
+      color: var(--accent-bright);
       text-decoration: none;
       background: var(--accent-soft);
-      padding: 3px 9px;
-      border-radius: 6px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      cursor: pointer;
     }
 
-    .progress-wrap {
-      background: var(--bg-main);
-      border-radius: 999px;
-      height: 12px;
-      overflow: hidden;
-      margin: 10px 0 6px;
-      border: 1px solid var(--border);
+    .btn-mini-edit {
+      margin-top: 6px;
+      margin-left: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #FDE68A;
+      background: var(--amber-soft);
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      cursor: pointer;
     }
 
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent-2), var(--accent));
-      border-radius: 999px;
+    .calc-input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .input-field {
+      flex: 1;
+      background: rgba(10, 19, 31, 0.85);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
     }
 
-    textarea.json-input {
+    .btn-primary {
+      background: linear-gradient(135deg, #0D9488, #14B8A6);
+      color: #042F2E;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    textarea.json-box {
       width: 100%;
       min-height: 115px;
-      background: var(--bg-main);
-      border: 1px solid var(--border);
+      background: rgba(8, 15, 26, 0.9);
+      border: 1px solid rgba(45, 212, 191, 0.3);
       border-radius: 12px;
-      padding: 12px;
-      color: var(--text-primary);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      padding: 10px;
+      color: #A7F3D0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
       resize: vertical;
       margin-bottom: 10px;
     }
 
-    textarea.json-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .btn-primary {
-      width: 100%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #06101C;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      background: var(--bg-card-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .preset-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
     .console-out {
       margin-top: 10px;
-      padding: 10px 12px;
+      padding: 10px;
       border-radius: 10px;
-      background: var(--bg-main);
-      border: 1px solid var(--border);
+      background: rgba(8, 15, 26, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
       font-size: 12px;
-      color: var(--text-secondary);
-      white-space: pre-wrap;
-      display: none;
-    }
-
-    nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: var(--nav-height);
-      background: rgba(17, 31, 51, 0.96);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      z-index: 60;
-      padding-bottom: env(safe-area-inset-bottom);
-    }
-
-    .nav-item {
-      background: none;
-      border: none;
       color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .nav-item.active {
-      color: var(--accent);
-    }
-
-    .nav-item svg {
-      width: 21px;
-      height: 21px;
-    }
-
-    .banner-warn {
-      background: var(--amber-soft);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #FDE68A;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      margin-bottom: 12px;
-      display: none;
+      white-space: pre-wrap;
       word-break: break-word;
     }
 
@@ -473,150 +306,169 @@
       color: var(--text-muted);
       font-size: 13px;
     }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: rgba(10, 19, 31, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--card-border);
+      padding: 6px 4px 10px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .nav-btn.active { color: var(--accent-bright); }
+    .nav-ico { font-size: 17px; line-height: 1; }
   </style>
 </head>
 <body>
 
-  <header>
+  <header class="topbar">
     <div class="brand">
       <div class="brand-badge">И3</div>
       <div>
         <div class="brand-title">ИИС-3 Пульт</div>
-        <div class="brand-sub" id="activePeriodLabel">Загрузка периода...</div>
+        <div class="brand-sub" id="periodLabel">Загрузка периода...</div>
       </div>
     </div>
-    <div class="header-actions">
-      <button type="button" class="btn-icon" id="btnRefresh" title="Обновить данные">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 2v6h-6"></path>
-          <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
-          <path d="M3 22v-6h6"></path>
-          <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
-        </svg>
-        <span>Обновить</span>
-      </button>
-    </div>
+    <button class="btn-refresh" id="btnRefreshTop">↻ Обновить</button>
   </header>
 
-  <main>
-    <div id="configBanner" class="banner-warn"></div>
+  <main class="container">
+    <div class="banner-warn" id="warnBanner"></div>
 
     <!-- ВКЛАДКА 1: ПОРТФЕЛЬ -->
-    <section id="tab-portfolio" class="tab-pane active">
-      <div class="kpi-grid">
-        <div class="kpi-box">
-          <div class="kpi-label">ИИС-3 (всего)</div>
-          <div class="kpi-val" id="kpiIisTotal">—</div>
-          <div class="kpi-sub" id="kpiIisSub">—</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-label">Брокерский (всего)</div>
-          <div class="kpi-val" id="kpiBrokerTotal">—</div>
-          <div class="kpi-sub" id="kpiBrokerSub">—</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-label">Резерв ОФЗ / Кэш</div>
-          <div class="kpi-val" id="kpiCash">—</div>
-          <div class="kpi-sub" id="kpiTmon">Ближ. выплата: —</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-label">План покупок (Январь)</div>
-          <div class="kpi-val" id="kpiToBuy">—</div>
-          <div class="kpi-sub" id="kpiDeposit">Пополнение: —</div>
-        </div>
-      </div>
-
+    <section class="tab-section active" id="tab-portfolio">
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Структура капитала</span>
+          <span class="card-title">Общий капитал и счета</span>
           <span class="pill" id="totalCapitalPill">—</span>
         </div>
-        <div class="alloc-bar">
-          <div class="alloc-seg seg-bond" id="segBond" style="width: 34%"></div>
-          <div class="alloc-seg seg-stock" id="segStock" style="width: 33%"></div>
-          <div class="alloc-seg seg-cash" id="segCash" style="width: 33%"></div>
+        <div class="grid-2">
+          <div class="stat-box">
+            <div class="stat-label">ИИС-3 (Облигации / Кэш)</div>
+            <div class="stat-val" id="iis3Total">—</div>
+            <div class="stat-sub" id="iis3Pnl">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Брокерский (Акции)</div>
+            <div class="stat-val" id="brokerTotal">—</div>
+            <div class="stat-sub" id="brokerPnl">—</div>
+          </div>
         </div>
-        <div class="alloc-legend" id="allocLegend">
-          <span><i class="legend-dot" style="background:var(--accent)"></i>Облигации: —</span>
-          <span><i class="legend-dot" style="background:var(--purple)"></i>Акции/БПИФ: —</span>
-          <span><i class="legend-dot" style="background:var(--amber)"></i>Кэш: —</span>
+        <div style="margin-top: 12px;">
+          <div class="card-header" style="margin-bottom: 4px;">
+            <span class="stat-label">Структура активов</span>
+            <span class="stat-label" id="ofzReserveText">Резерв ОФЗ: —</span>
+          </div>
+          <div class="bar-wrap" id="allocBar"></div>
+          <div class="legend" id="allocLegend"></div>
         </div>
-      </div>
-
-      <div class="chips" id="accountChips">
-        <button type="button" class="chip active" data-filter="all">Все бумаги</button>
-        <button type="button" class="chip" data-filter="ИИС-3">ИИС-3</button>
-        <button type="button" class="chip" data-filter="Брокер">Брокерский</button>
-        <button type="button" class="chip" data-filter="bond">Облигации</button>
-        <button type="button" class="chip" data-filter="share">Акции</button>
       </div>
 
       <div class="card">
         <div class="card-header">
           <span class="card-title">Позиции в портфеле</span>
-          <span class="pill" id="posCountPill">0</span>
+          <span class="pill" id="assetsCountPill">0 бумаг</span>
         </div>
-        <div id="positionsList">
-          <div class="empty-state">Загрузка позиций...</div>
+        <div class="chips" id="accountChips">
+          <button class="chip active" data-acc="all">Все счета</button>
+          <button class="chip" data-acc="iis3">ИИС-3</button>
+          <button class="chip" data-acc="broker">Брокерский</button>
         </div>
+        <div id="assetsList"><div class="empty-state">Загрузка активов...</div></div>
       </div>
     </section>
 
-    <!-- ВКЛАДКА 2: ПЛАН / ВЫЧЕТ -->
-    <section id="tab-plan" class="tab-pane">
+    <!-- ВКЛАДКА 2: ПЛАН / ВЫЧЕТ + КАЛЬКУЛЯТОР + КАЛЕНДАРЬ -->
+    <section class="tab-section" id="tab-plan">
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Налоговый вычет ИИС-3 (2027)</span>
-          <span class="pill green" id="taxPctPill">0%</span>
+          <span class="card-title">Налоговый вычет ИИС-3 (13%)</span>
+          <span class="pill">Лимит 400 000 ₽</span>
         </div>
-        <div class="progress-wrap">
-          <div class="progress-fill" id="taxProgressFill" style="width: 0%"></div>
-        </div>
-        <div class="kpi-grid" style="margin-top: 12px; margin-bottom: 0;">
-          <div class="kpi-box">
-            <div class="kpi-label">Внесено за 2027</div>
-            <div class="kpi-val" id="taxIn2027">0 ₽</div>
-            <div class="kpi-sub">Вычет 13%: <span id="taxRet2027">0 ₽</span></div>
+        <div class="grid-2">
+          <div class="stat-box">
+            <div class="stat-label">Внесено в 2026 г.</div>
+            <div class="stat-val" id="contrib2026">—</div>
+            <div class="stat-sub pos" id="refund2026">К возврату: —</div>
           </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Осталось до 400к</div>
-            <div class="kpi-val" id="taxLeft2027">400 000 ₽</div>
-            <div class="kpi-sub">2026 г.: <span id="taxIn2026">0 ₽</span></div>
+          <div class="stat-box">
+            <div class="stat-label">Внесено в 2027 г.</div>
+            <div class="stat-val" id="contrib2027">—</div>
+            <div class="stat-sub pos" id="refund2027">К возврату: —</div>
           </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Светофор покупок (МОЖНО БРАТЬ)</span>
-          <span class="pill green" id="radarCountPill">0</span>
+          <span class="card-title">Калькулятор добора и TMON@</span>
+          <span class="pill" id="tmonPill">TMON@: —</span>
         </div>
-        <div id="radarList">
-          <div class="empty-state">Нет активных сигналов светофора</div>
+        <div class="calc-input-row">
+          <input type="number" class="input-field" id="calcBudgetInput" value="20000" min="0" step="1000" placeholder="Сумма в ₽">
+          <button class="btn-primary" id="btnCalcRun">Рассчитать</button>
         </div>
+        <div class="chips" style="margin-bottom: 6px;">
+          <button class="chip" data-budget="10000">10 000 ₽</button>
+          <button class="chip" data-budget="20000">20 000 ₽</button>
+          <button class="chip" data-budget="35000">35 000 ₽</button>
+          <button class="chip" data-budget="50000">50 000 ₽</button>
+        </div>
+        <div id="calcResultBox"><div class="empty-state">Введите сумму пополнения для расчёта лотов</div></div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <span class="card-title">План покупок на месяц</span>
-          <span class="pill" id="buyListCountPill">0</span>
+          <span class="card-title">Светофор покупок (Можно брать)</span>
+          <span class="pill" id="trafficCountPill">0</span>
         </div>
-        <div id="buyListContainer">
-          <div class="empty-state">План покупок пуст</div>
+        <div id="trafficLightList"><div class="empty-state">Нет облигаций в зелёной зоне</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" id="monthlyPlanTitle">План покупок на месяц</span>
+          <span class="pill" id="monthlyPlanSum">—</span>
         </div>
+        <div id="monthlyPlanList"><div class="empty-state">Загрузка плана...</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Календарь выплат (12 мес.)</span>
+          <span class="pill" id="calendarTotalPill">—</span>
+        </div>
+        <div id="payoutCalendarList"><div class="empty-state">Загрузка календаря...</div></div>
       </div>
     </section>
 
-    <!-- ВКЛАДКА 3: АКЦИИ -->
-    <section id="tab-stocks" class="tab-pane">
+    <!-- ВКЛАДКА 3: АКЦИИ + РЕДАКТОР ЦЕЛЕЙ -->
+    <section class="tab-section" id="tab-stocks">
       <div class="card">
         <div class="card-header">
           <span class="card-title">Мои акции в просадке (от -7%)</span>
-          <span class="pill red" id="dipsCountPill">0</span>
+          <span class="pill" id="drawdownCountPill">0</span>
         </div>
-        <div id="stockDipsList">
-          <div class="empty-state">Акций в глубокой просадке нет</div>
-        </div>
+        <div id="drawdownsList"><div class="empty-state">Акций в просадке от 7% нет</div></div>
       </div>
 
       <div class="card">
@@ -624,640 +476,687 @@
           <span class="card-title">Сканер 15 голубых фишек MOEX</span>
           <span class="pill" id="blueChipsPill">15 бумаг</span>
         </div>
-        <div id="blueChipsList"></div>
+        <div id="blueChipsList"><div class="empty-state">Загрузка котировок...</div></div>
       </div>
     </section>
 
-    <!-- ВКЛАДКА 4: ИИ-ПУЛЬТ -->
-    <section id="tab-ai" class="tab-pane">
+    <!-- ВКЛАДКА 4: НОВОСТИ И ИИ-ВЕРДИКТЫ -->
+    <section class="tab-section" id="tab-news">
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Быстрые действия сервера</span>
+          <span class="card-title">Новости Мосбиржи и вердикты ИИ</span>
+          <button class="btn-refresh" id="btnRefreshNews">↻ Обновить ленту</button>
         </div>
-        <div class="preset-grid">
-          <button type="button" class="btn-secondary" data-preset="syncTInvestPortfolios">🔄 Синхр. Т-Инвестиции</button>
-          <button type="button" class="btn-secondary" data-preset="runWatchdog">🚨 Сторож портфеля</button>
-          <button type="button" class="btn-secondary" data-preset="fetchMarketNews">📰 Собрать новости</button>
-          <button type="button" class="btn-secondary" data-preset="testNotifications">🔔 Тест уведомлений</button>
+        <div class="chips" id="newsFilterChips">
+          <button class="chip active" data-nfilter="all">Все новости</button>
+          <button class="chip" data-nfilter="portfolio">По моим бумагам</button>
         </div>
+        <div id="newsList"><div class="empty-state">Загрузка новостей с листа «Новости»...</div></div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 5: ИИ-ПУЛЬТ -->
+    <section class="tab-section" id="tab-ai">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Быстрые команды таблицы</span>
+          <span class="pill">Apps Script</span>
+        </div>
+        <div class="grid-2" style="margin-bottom: 8px;">
+          <button class="btn-secondary" id="btnSyncServer">🔄 Синхр. Т-Инвестиции</button>
+          <button class="btn-secondary" id="btnWatchdogServer">🛡️ Запустить Сторож</button>
+        </div>
+        <button class="btn-secondary" id="btnFormatServer">✨ Навести красоту в таблице</button>
       </div>
 
       <div class="card">
         <div class="card-header">
           <span class="card-title">Выполнить JSON-команду ИИ</span>
+          <span class="pill">Команды ИИ</span>
         </div>
-        <textarea id="jsonCommandInput" class="json-input" placeholder='{"type":"runFunction","functionName":"syncTInvestPortfolios"}'></textarea>
-        <button type="button" class="btn-primary" id="btnExecJson">Отправить команду в таблицу</button>
-        <div id="consoleOutput" class="console-out"></div>
+        <textarea class="json-box" id="jsonInput" placeholder='{"action": "update_target", "ticker": "SBER", "target": 280}'></textarea>
+        <button class="btn-primary" style="width: 100%;" id="btnSendJson">Отправить в таблицу</button>
+        <div class="console-out" id="consoleOutput">Готов к приёму JSON-команд.</div>
       </div>
     </section>
   </main>
 
   <nav class="bottom-nav">
-    <button type="button" class="nav-item active" data-tab="portfolio">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-      </svg>
+    <button class="nav-btn active" data-tab="portfolio">
+      <span class="nav-ico">💼</span>
       <span>Портфель</span>
     </button>
-    <button type="button" class="nav-item" data-tab="plan">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-      </svg>
+    <button class="nav-btn" data-tab="plan">
+      <span class="nav-ico">📊</span>
       <span>План/Вычет</span>
     </button>
-    <button type="button" class="nav-item" data-tab="stocks">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
-        <polyline points="16 7 22 7 22 13"></polyline>
-      </svg>
+    <button class="nav-btn" data-tab="stocks">
+      <span class="nav-ico">📈</span>
       <span>Акции</span>
     </button>
-    <button type="button" class="nav-item" data-tab="ai">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-        <line x1="9" y1="9" x2="15" y2="15"></line>
-        <line x1="15" y1="9" x2="9" y2="15"></line>
-      </svg>
+    <button class="nav-btn" data-tab="news">
+      <span class="nav-ico">📰</span>
+      <span>Новости</span>
+    </button>
+    <button class="nav-btn" data-tab="ai">
+      <span class="nav-ico">🤖</span>
       <span>ИИ-Пульт</span>
     </button>
   </nav>
 
   <script>
-    var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxkMGRHJdp1OSuKdgISVvu_d2FtNtiAxU6VHu_21bYnAo_4neTC0JvGQafVl6O4tX3ZGA/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxkMGRHJdp1OSuKdgISVvu_d2FtNtiAxU6VHu_21bYnAo_4neTC0JvGQafVl6O4tX3ZGA/exec";
 
-    var BLUE_CHIPS_META = [
-      { ticker: "SBER", name: "Сбербанк", sector: "Финансы" },
-      { ticker: "LKOH", name: "ЛУКОЙЛ", sector: "Нефть и газ" },
-      { ticker: "GAZP", name: "Газпром", sector: "Нефть и газ" },
-      { ticker: "NVTK", name: "НОВАТЭК", sector: "Нефть и газ" },
-      { ticker: "ROSN", name: "Роснефть", sector: "Нефть и газ" },
-      { ticker: "YDEX", name: "Яндекс", sector: "IT и технологии" },
-      { ticker: "T", name: "Т-Технологии", sector: "Финансы" },
-      { ticker: "GMKN", name: "Норникель", sector: "Металлы и добыча" },
-      { ticker: "PLZL", name: "Полюс", sector: "Золотодобыча" },
-      { ticker: "TATN", name: "Татнефть", sector: "Нефть и газ" },
-      { ticker: "CHMF", name: "Северсталь", sector: "Металлургия" },
-      { ticker: "MGNT", name: "Магнит", sector: "Ритейл" },
-      { ticker: "MTSS", name: "МТС", sector: "Телеком" },
-      { ticker: "MOEX", name: "Мосбиржа", sector: "Финансы" },
-      { ticker: "OZON", name: "Озон", sector: "E-commerce" }
+    const DEFAULT_CHIPS = [
+      { ticker: "SBER", name: "Сбербанк", target: 285 },
+      { ticker: "LKOH", name: "ЛУКОЙЛ", target: 6800 },
+      { ticker: "GAZP", name: "Газпром", target: 135 },
+      { ticker: "NVTK", name: "НОВАТЭК", target: 1050 },
+      { ticker: "ROSN", name: "Роснефть", target: 510 },
+      { ticker: "YDEX", name: "Яндекс", target: 3900 },
+      { ticker: "T", name: "Т-Технологии", target: 2800 },
+      { ticker: "GMKN", name: "Норникель", target: 115 },
+      { ticker: "PLZL", name: "Полюс", target: 1450 },
+      { ticker: "TATN", name: "Татнефть", target: 620 },
+      { ticker: "CHMF", name: "Северсталь", target: 1200 },
+      { ticker: "MGNT", name: "Магнит", target: 4800 },
+      { ticker: "MTSS", name: "МТС", target: 215 },
+      { ticker: "MOEX", name: "Мосбиржа", target: 205 },
+      { ticker: "OZON", name: "Озон", target: 3400 }
     ];
 
-    var appData = null;
-    var fallbackMoexChips = BLUE_CHIPS_META.map(function(meta) {
-      return {
-        ticker: meta.ticker,
-        name: meta.name,
-        curPrice: null,
-        changePct: 0,
-        signal: meta.sector + " • TQBR",
-        link: "https://www.tbank.ru/invest/stocks/" + encodeURIComponent(meta.ticker) + "/"
-      };
-    });
-    var currentFilter = "all";
-    var isGasEmbedded = (typeof google !== "undefined" && google.script && google.script.run);
+    let appState = null;
+    let selectedAccount = "all";
+    let newsFilter = "all";
 
-    function formatRub(num, decimals) {
-      var val = Number(num) || 0;
-      var dec = decimals !== undefined ? decimals : 0;
-      var fixed = val.toFixed(dec);
-      var parts = fixed.split(".");
-      var intPart = parts[0];
-      var sign = "";
-      if (intPart[0] === "-") {
-        sign = "-";
-        intPart = intPart.slice(1);
+    function formatRub(val) {
+      const n = Number(val);
+      if (isNaN(n)) return "0 ₽";
+      const sign = n < 0 ? "-" : "";
+      const absInt = Math.round(Math.abs(n));
+      const str = String(absInt);
+      let out = "";
+      for (let i = 0; i < str.length; i++) {
+        if (i > 0 && (str.length - i) % 3 === 0) out += " ";
+        out += str[i];
       }
-      var res = "";
-      for (var i = 0; i < intPart.length; i++) {
-        if (i > 0 && (intPart.length - i) % 3 === 0) res += " ";
-        res += intPart[i];
-      }
-      parts[0] = sign + res;
-      return parts.join(",") + " ₽";
+      return sign + out + " ₽";
     }
 
-    function formatPct(num) {
-      var val = Number(num) || 0;
-      var sign = val > 0 ? "+" : "";
-      return sign + val.toFixed(2) + "%";
+    function formatPrice(val) {
+      const n = Number(val);
+      if (isNaN(n) || n === 0) return "—";
+      return n.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + " ₽";
     }
 
-    function switchTab(tabId) {
-      var panes = document.querySelectorAll(".tab-pane");
-      for (var i = 0; i < panes.length; i++) {
-        panes[i].classList.remove("active");
-      }
-      var navs = document.querySelectorAll(".nav-item");
-      for (var j = 0; j < navs.length; j++) {
-        if (navs[j].getAttribute("data-tab") === tabId) {
-          navs[j].classList.add("active");
-        } else {
-          navs[j].classList.remove("active");
-        }
-      }
-      var target = document.getElementById("tab-" + tabId);
-      if (target) target.classList.add("active");
+    function formatPct(val) {
+      const n = Number(val);
+      if (isNaN(n)) return "0.00%";
+      return (n > 0 ? "+" : "") + n.toFixed(2) + "%";
     }
 
-    function setPosFilter(filter) {
-      currentFilter = filter;
-      var chips = document.querySelectorAll("#accountChips .chip");
-      for (var i = 0; i < chips.length; i++) {
-        if (chips[i].getAttribute("data-filter") === filter) {
-          chips[i].classList.add("active");
-        } else {
-          chips[i].classList.remove("active");
-        }
-      }
-      renderPositions();
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function showBanner(msg) {
-      var b = document.getElementById("configBanner");
+    function showWarn(msg) {
+      const el = document.getElementById("warnBanner");
       if (!msg) {
-        b.style.display = "none";
-        return;
+        el.style.display = "none";
+        el.textContent = "";
+      } else {
+        el.style.display = "block";
+        el.textContent = "⚠️ " + msg;
       }
-      b.textContent = msg;
-      b.style.display = "block";
     }
 
-    function fetchWithTimeout(url, options, timeoutMs) {
-      var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-      var timer = controller ? setTimeout(function() { controller.abort(); }, timeoutMs) : null;
-      var opts = options || {};
-      if (controller) opts.signal = controller.signal;
-      return fetch(url, opts).finally(function() {
-        if (timer) clearTimeout(timer);
-      });
-    }
+    function callBackendGet(paramsObj) {
+      return new Promise((resolve, reject) => {
+        if (window.google && google.script && google.script.run && (!paramsObj.action || paramsObj.action === "getDashboard")) {
+          google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(reject)
+            .getAppDashboardData();
+          return;
+        }
+        const qs = new URLSearchParams(paramsObj).toString();
+        const url = WEB_APP_URL + "?" + qs;
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 22000);
 
-    function fetchDirectMoexBlueChips() {
-      var url = "https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off&iss.only=securities,marketdata";
-      return fetchWithTimeout(url, {}, 8000)
-        .then(function(res) { return res.ok ? res.json() : null; })
-        .then(function(json) {
-          if (!json || !json.securities || !json.marketdata) return null;
-          var secCols = json.securities.columns;
-          var secRows = json.securities.data;
-          var mdCols = json.marketdata.columns;
-          var mdRows = json.marketdata.data;
-
-          var secMap = {};
-          secRows.forEach(function(r) {
-            var t = r[secCols.indexOf("SECID")];
-            secMap[t] = {
-              shortName: r[secCols.indexOf("SHORTNAME")],
-              prevPrice: r[secCols.indexOf("PREVPRICE")]
-            };
-          });
-
-          var mdMap = {};
-          mdRows.forEach(function(r) {
-            var t = r[mdCols.indexOf("SECID")];
-            mdMap[t] = {
-              last: r[mdCols.indexOf("LAST")],
-              changePct: r[mdCols.indexOf("LASTTOPREVPRICE")]
-            };
-          });
-
-          return BLUE_CHIPS_META.map(function(meta) {
-            var s = secMap[meta.ticker] || {};
-            var m = mdMap[meta.ticker] || {};
-            var price = (m.last !== null && m.last !== undefined) ? m.last : s.prevPrice;
-            var chg = (m.changePct !== null && m.changePct !== undefined) ? Number(m.changePct) : 0;
-            return {
-              ticker: meta.ticker,
-              name: meta.name || s.shortName || meta.ticker,
-              curPrice: price !== null && price !== undefined ? price : null,
-              changePct: chg,
-              signal: meta.sector + " • MOEX",
-              link: "https://www.tbank.ru/invest/stocks/" + encodeURIComponent(meta.ticker) + "/"
-            };
-          });
-        })
-        .catch(function() { return null; });
-    }
-
-    function callBackend(action, payload) {
-      payload = payload || {};
-      if (isGasEmbedded) {
-        return new Promise(function(resolve, reject) {
-          if (action === "getDashboard") {
-            google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).getAppDashboardData();
-          } else if (action === "executeJson") {
-            google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).executeJsonFromApp(payload.jsonText);
-          } else {
-            reject(new Error("Неизвестное действие"));
-          }
-        });
-      }
-
-      if (action === "getDashboard") {
-        var sep = WEB_APP_URL.indexOf("?") === -1 ? "?" : "&";
-        return fetchWithTimeout(
-          WEB_APP_URL + sep + "action=getDashboard&_t=" + Date.now(),
-          { method: "GET", redirect: "follow" },
-          18000
-        ).then(function(res) {
-          return res.text().then(function(rawText) {
-            if (!res.ok) throw new Error("HTTP " + res.status);
-            return JSON.parse(rawText);
-          });
-        });
-      } else if (action === "executeJson") {
-        return fetchWithTimeout(
-          WEB_APP_URL,
-          {
-            method: "POST",
-            redirect: "follow",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "executeJson", jsonText: payload.jsonText })
-          },
-          25000
-        ).then(function(res) {
-          return res.text().then(function(rawText) {
-            if (!res.ok) throw new Error("HTTP " + res.status);
+        fetch(url, { method: "GET", signal: ctrl.signal })
+          .then(r => r.text())
+          .then(txt => {
+            clearTimeout(timer);
             try {
-              var data = JSON.parse(rawText);
-              return data.result || JSON.stringify(data);
+              resolve(JSON.parse(txt));
             } catch (e) {
-              return rawText;
+              reject(new Error("Сервер вернул не JSON. Опубликуйте новую версию Web App."));
+            }
+          })
+          .catch(err => {
+            clearTimeout(timer);
+            if (err && err.name === "AbortError") {
+              reject(new Error("Таймаут ответа от Google Apps Script (22 сек). Нажмите «Обновить» ещё раз."));
+            } else {
+              reject(err);
             }
           });
-        });
-      }
-      return Promise.reject(new Error("Неизвестное действие"));
+      });
     }
 
-    function loadData() {
-      var btn = document.getElementById("btnRefresh");
-      if (btn) btn.classList.add("loading");
-      document.getElementById("activePeriodLabel").textContent = "Синхронизация...";
+    function loadDashboard(forceRefresh) {
+      showWarn("");
+      document.getElementById("periodLabel").textContent = "Синхронизация...";
+      const params = { action: "getDashboard" };
+      if (forceRefresh) params.refresh = "true";
 
-      renderStocks();
-
-      fetchDirectMoexBlueChips().then(function(chips) {
-        if (chips && chips.length) {
-          fallbackMoexChips = chips;
-          renderStocks();
-        }
-      });
-
-      callBackend("getDashboard")
-        .then(function(data) {
-          showBanner("");
-          appData = data || {};
+      callBackendGet(params)
+        .then(data => {
+          if (!data || data.status === "error") {
+            throw new Error((data && data.message) || "Ошибка данных");
+          }
+          appState = data;
           renderAll();
         })
-        .catch(function(err) {
-          var msg = (err && err.name === "AbortError")
-            ? "Таймаут ответа от Google Apps Script (18 сек)."
-            : (err && err.message ? err.message : String(err));
-          document.getElementById("activePeriodLabel").textContent = "Ошибка связи";
-          showBanner("⚠️ " + msg);
-        })
-        .finally(function() {
-          if (btn) btn.classList.remove("loading");
+        .catch(err => {
+          document.getElementById("periodLabel").textContent = "Ошибка связи";
+          showWarn(err.message || String(err));
+          renderBlueChips();
         });
     }
 
     function renderAll() {
-      if (!appData) return;
+      if (!appState) return;
+      const d = appState;
+      document.getElementById("periodLabel").textContent =
+        (d.selectedMonthName || "") + " " + (d.selectedYear || "") + " • " + (d.updatedAt || "");
 
-      var iis = appData.iis3 || {};
-      var brk = appData.broker || {};
-      var plan = appData.monthlyPlan || {};
-      var reserve = appData.ofzReserve || {};
+      const iisTotal = Number(d.iis3 && d.iis3.total) || 0;
+      const brTotal = Number(d.broker && d.broker.total) || 0;
+      const grandTotal = iisTotal + brTotal;
 
-      var periodStr = (appData.selectedMonthName || "Январь") + " " + (appData.selectedYear || "2027");
-      if (appData.updatedAt) periodStr += " • " + appData.updatedAt;
-      document.getElementById("activePeriodLabel").textContent = periodStr;
+      document.getElementById("totalCapitalPill").textContent = formatRub(grandTotal);
+      document.getElementById("iis3Total").textContent = formatRub(iisTotal);
+      document.getElementById("brokerTotal").textContent = formatRub(brTotal);
 
-      document.getElementById("kpiIisTotal").textContent = formatRub(iis.total || 0);
-      document.getElementById("kpiIisSub").textContent = "Облиг: " + formatRub(iis.bonds || 0) + " • Выпл: " + formatRub(iis.nextPayoutSum || 0);
+      const iisPnl = Number(d.iis3 && d.iis3.profitRub) || 0;
+      const iisPct = Number(d.iis3 && d.iis3.profitPct) || 0;
+      const iisEl = document.getElementById("iis3Pnl");
+      iisEl.textContent = formatRub(iisPnl) + " (" + formatPct(iisPct) + ")";
+      iisEl.className = "stat-sub " + (iisPnl >= 0 ? "pos" : "neg");
 
-      document.getElementById("kpiBrokerTotal").textContent = formatRub(brk.total || 0);
-      document.getElementById("kpiBrokerSub").textContent = "Акции: " + formatRub(brk.stocks || 0) + " (" + formatPct(brk.profitPct || 0) + ")";
+      const brPnl = Number(d.broker && d.broker.profitRub) || 0;
+      const brPct = Number(d.broker && d.broker.profitPct) || 0;
+      const brEl = document.getElementById("brokerPnl");
+      brEl.textContent = formatRub(brPnl) + " (" + formatPct(brPct) + ")";
+      brEl.className = "stat-sub " + (brPnl >= 0 ? "pos" : "neg");
 
-      var totalCash = (iis.cash || 0) + (brk.cash || 0);
-      document.getElementById("kpiCash").textContent = formatRub(totalCash);
-      document.getElementById("kpiTmon").textContent = "Резерв ОФЗ (с TMOS): " + formatRub(reserve.total || totalCash);
+      const ofzTot = Number(d.ofzReserve && d.ofzReserve.total) || 0;
+      document.getElementById("ofzReserveText").textContent = "Резерв ОФЗ: " + formatRub(ofzTot);
 
-      document.getElementById("kpiToBuy").textContent = formatRub(plan.totalSpent || 0);
-      document.getElementById("kpiDeposit").textContent = "План взноса: " + formatRub(plan.deposit || 0);
-
-      var totalBonds = (iis.bonds || 0) + (brk.bonds || 0);
-      var totalStocksEtf = (iis.stocks || 0) + (brk.stocks || 0) + (iis.etf || 0) + (brk.etf || 0);
-      var grandTotal = totalBonds + totalStocksEtf + totalCash;
-
-      document.getElementById("totalCapitalPill").textContent = grandTotal > 0 ? formatRub(grandTotal) : "—";
-      if (grandTotal > 0) {
-        var bPct = Math.round((totalBonds / grandTotal) * 100);
-        var sPct = Math.round((totalStocksEtf / grandTotal) * 100);
-        var cPct = Math.max(0, 100 - bPct - sPct);
-        document.getElementById("segBond").style.width = bPct + "%";
-        document.getElementById("segStock").style.width = sPct + "%";
-        document.getElementById("segCash").style.width = cPct + "%";
-        document.getElementById("allocLegend").innerHTML =
-          '<span><i class="legend-dot" style="background:var(--accent)"></i>Облигации: ' + bPct + '% (' + formatRub(totalBonds) + ')</span>' +
-          '<span><i class="legend-dot" style="background:var(--purple)"></i>Акции/БПИФ: ' + sPct + '% (' + formatRub(totalStocksEtf) + ')</span>' +
-          '<span><i class="legend-dot" style="background:var(--amber)"></i>Кэш: ' + cPct + '% (' + formatRub(totalCash) + ')</span>';
-      }
-
-      renderPositions();
-      renderPlanAndTax();
-      renderStocks();
+      renderAllocation(d, grandTotal);
+      renderAssets();
+      renderPlanAndTax(d);
+      runBudgetCalculator();
+      renderCalendar(d);
+      renderDrawdowns(d);
+      renderBlueChips();
+      renderNews(d);
     }
 
-    function buildMergedPositions() {
-      var out = [];
-      var iisAssets = (appData && appData.iis3 && appData.iis3.assets) ? appData.iis3.assets : [];
-      var brkAssets = (appData && appData.broker && appData.broker.assets) ? appData.broker.assets : [];
+    function renderAllocation(d, total) {
+      const bonds = (Number(d.iis3 && d.iis3.bonds) || 0) + (Number(d.broker && d.broker.bonds) || 0);
+      const stocks = (Number(d.iis3 && d.iis3.stocks) || 0) + (Number(d.broker && d.broker.stocks) || 0);
+      const cash = (Number(d.iis3 && d.iis3.cash) || 0) + (Number(d.broker && d.broker.cash) || 0);
+      const etf = (Number(d.iis3 && d.iis3.etf) || 0) + (Number(d.broker && d.broker.etf) || 0);
 
-      function mapAsset(a, accLabel) {
-        var link = a.link || "";
-        var cat = a.category || "";
-        var assetType = "other";
-        if (link.indexOf("/bonds/") !== -1 || cat.indexOf("облигац") !== -1 || cat.indexOf("ОФЗ") !== -1) {
-          assetType = "bond";
-        } else if (link.indexOf("/stocks/") !== -1 || link.indexOf("/etfs/") !== -1 || cat.indexOf("Фонд") !== -1) {
-          assetType = "share";
-        }
-        return {
-          account: accLabel,
-          type: assetType,
-          ticker: a.ticker || "",
-          name: a.name || a.ticker || "",
-          category: cat,
-          qty: a.qty || 0,
-          curPrice: a.curPrice || 0,
-          total: a.total || 0,
-          profitRub: a.profitRub || 0,
-          profitPct: a.profitPct || 0,
-          link: link
-        };
-      }
+      const parts = [
+        { label: "Облигации", val: bonds, color: "#14B8A6" },
+        { label: "Акции", val: stocks, color: "#38BDF8" },
+        { label: "Кэш", val: cash, color: "#F59E0B" },
+        { label: "Фонды", val: etf, color: "#A78BFA" }
+      ];
 
-      iisAssets.forEach(function(a) { out.push(mapAsset(a, "ИИС-3")); });
-      brkAssets.forEach(function(a) { out.push(mapAsset(a, "Брокер")); });
-      return out;
-    }
-
-    function renderPositions() {
-      var container = document.getElementById("positionsList");
-      var list = buildMergedPositions();
-      var filtered = list.filter(function(item) {
-        if (currentFilter === "all") return true;
-        if (currentFilter === "ИИС-3" || currentFilter === "Брокер") return item.account === currentFilter;
-        return item.type === currentFilter;
-      });
-
-      document.getElementById("posCountPill").textContent = filtered.length;
-
-      if (!filtered.length) {
-        container.innerHTML = '<div class="empty-state">По выбранному фильтру бумаг не найдено</div>';
+      const bar = document.getElementById("allocBar");
+      const leg = document.getElementById("allocLegend");
+      if (total <= 0) {
+        bar.innerHTML = "";
+        leg.innerHTML = "";
         return;
       }
 
-      container.innerHTML = filtered.map(function(p) {
-        var cls = (p.profitPct >= 0) ? "pos-green" : "pos-red";
-        var isCash = p.ticker.indexOf("RUB") === 0;
-        var metaText = isCash
-          ? escapeHtml(p.category)
-          : (p.qty + " шт. • Цена: " + formatRub(p.curPrice, p.curPrice < 10 ? 4 : 2));
+      bar.innerHTML = parts.map(p => {
+        const w = Math.max(0, (p.val / total) * 100);
+        return '<div class="bar-seg" style="width:' + w.toFixed(1) + '%;background:' + p.color + '"></div>';
+      }).join("");
+
+      leg.innerHTML = parts.filter(p => p.val > 0).map(p => {
+        const pct = ((p.val / total) * 100).toFixed(1);
+        return '<span><i class="dot" style="background:' + p.color + '"></i>' + p.label + ' ' + pct + '%</span>';
+      }).join("");
+    }
+
+    function renderAssets() {
+      const container = document.getElementById("assetsList");
+      if (!appState) return;
+      let list = [];
+      if (selectedAccount === "all" || selectedAccount === "iis3") {
+        (appState.iis3.assets || []).forEach(a => list.push(Object.assign({ acc: "ИИС-3" }, a)));
+      }
+      if (selectedAccount === "all" || selectedAccount === "broker") {
+        (appState.broker.assets || []).forEach(a => list.push(Object.assign({ acc: "Брокерский" }, a)));
+      }
+
+      document.getElementById("assetsCountPill").textContent = list.length + " поз.";
+      if (list.length === 0) {
+        container.innerHTML = '<div class="empty-state">Нет позиций по выбранному фильтру</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const pnl = Number(item.profitRub) || 0;
+        const pct = Number(item.profitPct) || 0;
+        const cls = pnl > 0 ? "pos" : (pnl < 0 ? "neg" : "neu");
+        const linkHtml = item.link
+          ? '<a class="link-btn" href="' + esc(item.link) + '" target="_blank" rel="noopener">Открыть в Т-Инвестициях ↗</a>'
+          : "";
         return '<div class="item-row">' +
           '<div class="item-main">' +
-            '<div class="item-title">' +
-              '<span>' + escapeHtml(p.name) + '</span>' +
-              '<span class="pill" style="font-size:10px;padding:2px 6px;">' + escapeHtml(p.account) + '</span>' +
+            '<div class="item-name">' + esc(item.name) +
+              '<span class="badge badge-teal">' + esc(item.acc) + '</span>' +
             '</div>' +
-            '<div class="item-meta">' + metaText + '</div>' +
-            (p.link ? '<a class="link-btn" href="' + p.link + '" target="_blank" rel="noopener">Открыть в Т-Инвестициях ↗</a>' : '') +
+            '<div class="item-meta">' + esc(item.ticker) + ' • ' + item.qty + ' шт. • Ср: ' + formatPrice(item.avgPrice) + '</div>' +
+            linkHtml +
           '</div>' +
           '<div class="item-right">' +
-            '<div class="item-price">' + formatRub(p.total) + '</div>' +
-            (!isCash ? '<div class="item-meta ' + cls + '">' + formatPct(p.profitPct) + ' (' + formatRub(p.profitRub) + ')</div>' : '') +
+            '<div class="item-price">' + formatRub(item.total) + '</div>' +
+            '<div class="item-sub ' + cls + '">' + formatRub(pnl) + ' (' + formatPct(pct) + ')</div>' +
           '</div>' +
         '</div>';
       }).join("");
     }
 
-    function renderPlanAndTax() {
-      var tax = (appData && appData.taxDeduction) ? appData.taxDeduction : {};
-      var limit = tax.limit2027 || 400000;
-      var in2027 = tax.contributed2027 || 0;
-      var ret2027 = tax.refund2027 || (in2027 * 0.13);
-      var left2027 = Math.max(0, limit - in2027);
-      var pct = limit > 0 ? Math.min(100, Math.round((in2027 / limit) * 100)) : 0;
+    function renderPlanAndTax(d) {
+      const tax = d.taxDeduction || {};
+      document.getElementById("contrib2026").textContent = formatRub(tax.contributed2026);
+      document.getElementById("refund2026").textContent = "К возврату: " + formatRub(tax.refund2026);
+      document.getElementById("contrib2027").textContent = formatRub(tax.contributed2027);
+      document.getElementById("refund2027").textContent = "К возврату: " + formatRub(tax.refund2027);
 
-      document.getElementById("taxPctPill").textContent = pct + "%";
-      document.getElementById("taxProgressFill").style.width = pct + "%";
-      document.getElementById("taxIn2027").textContent = formatRub(in2027);
-      document.getElementById("taxRet2027").textContent = formatRub(ret2027);
-      document.getElementById("taxLeft2027").textContent = formatRub(left2027);
-      document.getElementById("taxIn2026").textContent = formatRub(tax.contributed2026 || 0) + " (вычет " + formatRub(tax.refund2026 || 0) + ")";
+      const tmonP = Number(d.tmonPrice) || 0;
+      document.getElementById("tmonPill").textContent = tmonP > 0 ? ("TMON@: " + formatPrice(tmonP)) : "TMON@: авто";
 
-      var radar = (appData && appData.trafficLight) ? appData.trafficLight : [];
-      document.getElementById("radarCountPill").textContent = radar.length;
-      var radarEl = document.getElementById("radarList");
-      if (!radar.length) {
-        radarEl.innerHTML = '<div class="empty-state">Нет бумаг со статусом «МОЖНО БРАТЬ»</div>';
+      const tl = d.trafficLight || [];
+      document.getElementById("trafficCountPill").textContent = tl.length + " шт.";
+      const tlBox = document.getElementById("trafficLightList");
+      if (tl.length === 0) {
+        tlBox.innerHTML = '<div class="empty-state">Сейчас нет облигаций ниже целевой цены</div>';
       } else {
-        radarEl.innerHTML = radar.map(function(r) {
+        tlBox.innerHTML = tl.map(b => {
           return '<div class="item-row">' +
             '<div class="item-main">' +
-              '<div class="item-title"><span>' + escapeHtml(r.name) + '</span> <span class="pill green" style="font-size:10px;">' + escapeHtml(r.signal) + '</span></div>' +
-              '<div class="item-meta">Цена: ' + formatRub(r.price, 2) + ' (цель: ' + formatRub(r.targetPrice, 2) + ') • Взять: <b>' + r.toBuyQty + ' шт.</b></div>' +
-              (r.link ? '<a class="link-btn" href="' + r.link + '" target="_blank" rel="noopener">Купить в Т-Инвестициях ↗</a>' : '') +
-            '</div>' +
-            '<div class="item-right"><div class="item-price">' + formatRub(r.toPayRub) + '</div></div>' +
-          '</div>';
-        }).join("");
-      }
-
-      var plan = (appData && appData.monthlyPlan) ? appData.monthlyPlan : {};
-      var buyList = plan.items || [];
-      document.getElementById("buyListCountPill").textContent = buyList.length;
-      var buyEl = document.getElementById("buyListContainer");
-      if (!buyList.length) {
-        buyEl.innerHTML = '<div class="empty-state">На текущий месяц покупок не запланировано</div>';
-      } else {
-        buyEl.innerHTML = buyList.map(function(b) {
-          var isBuy = String(b.signal || "").indexOf("МОЖНО БРАТЬ") !== -1;
-          return '<div class="item-row">' +
-            '<div class="item-main">' +
-              '<div class="item-title"><span>' + escapeHtml(b.name) + '</span> <span class="pill ' + (isBuy ? "green" : "") + '" style="font-size:10px;">' + escapeHtml(b.signal || "") + '</span></div>' +
-              '<div class="item-meta">План: <b>' + b.totalQty + ' шт.</b> (база ' + b.baseQty + (b.reinvestQty ? " + реинв. " + b.reinvestQty : "") + ')</div>' +
-              (b.link ? '<a class="link-btn" href="' + b.link + '" target="_blank" rel="noopener">Перейти к выпуску ↗</a>' : '') +
-            '</div>' +
-            '<div class="item-right"><div class="item-price">' + formatRub(b.estSum) + '</div></div>' +
-          '</div>';
-        }).join("");
-      }
-    }
-
-    function renderStocks() {
-      var dips = (appData && appData.drawdowns) ? appData.drawdowns : [];
-      document.getElementById("dipsCountPill").textContent = dips.length;
-      var dipsEl = document.getElementById("stockDipsList");
-      if (!dips.length) {
-        dipsEl.innerHTML = '<div class="empty-state">Акций в просадке от 7% нет</div>';
-      } else {
-        dipsEl.innerHTML = dips.map(function(d) {
-          return '<div class="item-row">' +
-            '<div class="item-main">' +
-              '<div class="item-title"><span>' + escapeHtml(d.name) + '</span> <span class="pill red">' + formatPct(d.profitPct) + '</span></div>' +
-              '<div class="item-meta">' + d.qty + ' шт. • Ср: ' + formatRub(d.avgPrice, d.avgPrice < 10 ? 4 : 2) + ' • Убыток: ' + formatRub(d.profitRub) + '</div>' +
-              (d.link ? '<a class="link-btn" href="' + d.link + '" target="_blank" rel="noopener">График в Т-Инвестициях ↗</a>' : '') +
+              '<div class="item-name">' + esc(b.name) + '<span class="badge badge-green">' + esc(b.signal) + '</span></div>' +
+              '<div class="item-meta">Цена: ' + formatPrice(b.price) + ' • Цель: ' + formatPrice(b.targetPrice) + ' • План: ' + b.toBuyQty + ' шт.</div>' +
+              '<a class="link-btn" href="' + esc(b.link) + '" target="_blank" rel="noopener">Купить в Т-Инвестициях ↗</a>' +
             '</div>' +
             '<div class="item-right">' +
-              '<div class="item-price">' + formatRub(d.total) + '</div>' +
-              '<div class="item-meta">Тек: ' + formatRub(d.curPrice, d.curPrice < 10 ? 4 : 2) + '</div>' +
+              '<div class="item-price">' + formatRub(b.toPayRub) + '</div>' +
+              '<div class="item-sub pos">с НКД</div>' +
             '</div>' +
           '</div>';
         }).join("");
       }
 
-      var myHoldingsMap = {};
-      if (appData && appData.myStocks) {
-        appData.myStocks.forEach(function(s) {
-          if (s.ticker) myHoldingsMap[s.ticker] = s;
-        });
+      const mp = d.monthlyPlan || {};
+      document.getElementById("monthlyPlanTitle").textContent = "План покупок: " + (mp.monthName || "") + " " + (mp.year || "");
+      document.getElementById("monthlyPlanSum").textContent = formatRub(mp.totalSpent);
+      const mpBox = document.getElementById("monthlyPlanList");
+      const items = mp.items || [];
+      if (items.length === 0) {
+        mpBox.innerHTML = '<div class="empty-state">На выбранный месяц покупок в журнале нет</div>';
+      } else {
+        mpBox.innerHTML = items.map(it => {
+          const isGreen = String(it.signal || "").toUpperCase().includes("МОЖНО БРАТЬ");
+          const badge = it.signal
+            ? '<span class="badge ' + (isGreen ? 'badge-green' : 'badge-amber') + '">' + esc(it.signal) + '</span>'
+            : '';
+          return '<div class="item-row">' +
+            '<div class="item-main">' +
+              '<div class="item-name">' + esc(it.name) + badge + '</div>' +
+              '<div class="item-meta">Купить: ' + it.totalQty + ' шт. (база ' + it.baseQty + ' + реинвест ' + it.reinvestQty + ')</div>' +
+              '<a class="link-btn" href="' + esc(it.link) + '" target="_blank" rel="noopener">Открыть ↗</a>' +
+            '</div>' +
+            '<div class="item-right">' +
+              '<div class="item-price">' + formatRub(it.estSum) + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
+    }
+
+    function runBudgetCalculator() {
+      const box = document.getElementById("calcResultBox");
+      const budget = Number(document.getElementById("calcBudgetInput").value) || 0;
+      if (!appState || budget <= 0) {
+        box.innerHTML = '<div class="empty-state">Укажите сумму больше 0 ₽</div>';
+        return;
       }
 
-      var backendChips = (appData && appData.blueChipsList && appData.blueChipsList.length) ? appData.blueChipsList : fallbackMoexChips;
-      document.getElementById("blueChipsPill").textContent = backendChips.length + " бумаг";
+      const candidates = (appState.trafficLight && appState.trafficLight.length > 0)
+        ? appState.trafficLight
+        : (appState.watchlist || []).slice(0, 4);
 
-      var chipsEl = document.getElementById("blueChipsList");
-      chipsEl.innerHTML = backendChips.map(function(w) {
-        var ticker = w.ticker || "";
-        var held = myHoldingsMap[ticker];
-        var price = (w.curPrice !== null && w.curPrice !== undefined) ? w.curPrice : (held ? held.curPrice : null);
-        var chg = (w.curPrice !== null && w.curPrice !== undefined)
-          ? Number(w.changePct || 0)
-          : (held ? Number(held.profitPct || 0) : null);
-        var cls = (chg !== null && chg >= 0) ? "pos-green" : "pos-red";
-        var url = w.link || w.url || ("https://www.tbank.ru/invest/stocks/" + encodeURIComponent(ticker) + "/");
+      let rem = budget;
+      const lines = [];
 
-        var rightPriceHtml = (typeof price === "number")
-          ? formatRub(price, price < 10 ? 4 : 2)
-          : '<span style="font-size:12px;color:var(--text-secondary);">Мосбиржа</span>';
+      candidates.forEach(c => {
+        const unitCost = (Number(c.price) || Number(c.curPrice) || 0) + (Number(c.nkd) || 0);
+        const wantQty = Math.max(1, Number(c.toBuyQty) || 1);
+        if (unitCost > 0 && rem >= unitCost) {
+          const canBuy = Math.min(wantQty, Math.floor(rem / unitCost));
+          if (canBuy > 0) {
+            const spent = canBuy * unitCost;
+            rem -= spent;
+            lines.push({
+              name: c.name,
+              qty: canBuy,
+              sum: spent,
+              note: c.signal || "По плану"
+            });
+          }
+        }
+      });
 
-        var rightSubHtml = (chg !== null)
-          ? ('<div class="item-meta ' + cls + '">' + (held && w.curPrice === null ? "Портф: " : "") + formatPct(chg) + '</div>')
-          : '<div class="item-meta">TQBR</div>';
+      const tmonPrice = Number(appState.tmonPrice) || 140;
+      const tmonQty = tmonPrice > 0 ? Math.floor(rem / tmonPrice) : 0;
+      const tmonSpent = tmonQty * tmonPrice;
+      const finalRest = rem - tmonSpent;
 
+      let html = lines.map(l =>
+        '<div class="item-row">' +
+          '<div class="item-main"><div class="item-name">' + esc(l.name) + '</div>' +
+          '<div class="item-meta">' + esc(l.note) + ' • ' + l.qty + ' шт.</div></div>' +
+          '<div class="item-right"><div class="item-price">' + formatRub(l.sum) + '</div></div>' +
+        '</div>'
+      ).join("");
+
+      html += '<div class="item-row">' +
+        '<div class="item-main"><div class="item-name">Фонд ликвидности TMON@ (сдача)</div>' +
+        '<div class="item-meta">' + tmonQty + ' шт. по ~' + formatPrice(tmonPrice) + ' • Остаток: ' + formatRub(finalRest) + '</div></div>' +
+        '<div class="item-right"><div class="item-price pos">' + formatRub(tmonSpent) + '</div></div>' +
+      '</div>';
+
+      box.innerHTML = html;
+    }
+
+    function renderCalendar(d) {
+      const cal = d.payoutCalendar || [];
+      const box = document.getElementById("payoutCalendarList");
+      const totYear = cal.reduce((s, r) => s + (Number(r.total) || 0), 0);
+      document.getElementById("calendarTotalPill").textContent = formatRub(totYear) + " / год";
+
+      if (cal.length === 0) {
+        box.innerHTML = '<div class="empty-state">Календарь появится после синхронизации портфеля</div>';
+        return;
+      }
+
+      box.innerHTML = cal.map(m => {
         return '<div class="item-row">' +
           '<div class="item-main">' +
-            '<div class="item-title">' +
-              '<span>' + escapeHtml(w.name || ticker) + '</span>' +
-              '<span class="pill" style="font-size:10px;padding:2px 6px;">' + escapeHtml(ticker) + '</span>' +
-              (held ? '<span class="pill green" style="font-size:10px;padding:2px 6px;">В портфеле</span>' : '') +
-            '</div>' +
-            '<div class="item-meta">' + escapeHtml(w.signal || "Голубая фишка MOEX") + '</div>' +
-            '<a class="link-btn" href="' + url + '" target="_blank" rel="noopener">Открыть в Т-Инвестициях ↗</a>' +
+            '<div class="item-name">' + esc(m.label) + '</div>' +
+            '<div class="item-meta">ИИС-3: ' + formatRub(m.iis) + ' • Брокер: ' + formatRub(m.broker) + '</div>' +
           '</div>' +
           '<div class="item-right">' +
-            '<div class="item-price">' + rightPriceHtml + '</div>' +
-            rightSubHtml +
+            '<div class="item-price pos">' + formatRub(m.total) + '</div>' +
           '</div>' +
         '</div>';
       }).join("");
     }
 
-    function runPreset(fnName) {
-      var cmd = JSON.stringify({ type: "runFunction", functionName: fnName }, null, 2);
-      document.getElementById("jsonCommandInput").value = cmd;
-      sendJsonCommand();
-    }
-
-    function sendJsonCommand() {
-      var input = document.getElementById("jsonCommandInput").value.trim();
-      var out = document.getElementById("consoleOutput");
-      var btn = document.getElementById("btnExecJson");
-
-      if (!input) {
-        out.style.display = "block";
-        out.textContent = "⚠️ Введите JSON-команду перед отправкой.";
+    function renderDrawdowns(d) {
+      const list = d.drawdowns || [];
+      document.getElementById("drawdownCountPill").textContent = list.length;
+      const box = document.getElementById("drawdownsList");
+      if (list.length === 0) {
+        box.innerHTML = '<div class="empty-state">Акций в просадке от 7% нет</div>';
         return;
       }
 
-      btn.disabled = true;
-      btn.textContent = "Выполнение...";
-      out.style.display = "block";
-      out.textContent = "⏳ Отправка команды в Google Таблицу...";
+      box.innerHTML = list.map(s => {
+        return '<div class="item-row">' +
+          '<div class="item-main">' +
+            '<div class="item-name">' + esc(s.name) + '<span class="badge badge-red">' + formatPct(s.profitPct) + '</span></div>' +
+            '<div class="item-meta">' + s.qty + ' шт. • Ср: ' + formatPrice(s.avgPrice) + ' • Убыток: ' + formatRub(s.profitRub) + '</div>' +
+            '<a class="link-btn" href="' + esc(s.link) + '" target="_blank" rel="noopener">График в Т-Инвестициях ↗</a>' +
+          '</div>' +
+          '<div class="item-right">' +
+            '<div class="item-price">' + formatRub(s.total) + '</div>' +
+            '<div class="item-sub neu">Тек: ' + formatPrice(s.curPrice) + '</div>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
 
-      callBackend("executeJson", { jsonText: input })
-        .then(function(result) {
-          out.textContent = "✅ Ответ сервера:\n" + result;
-          loadData();
+    function renderBlueChips() {
+      const box = document.getElementById("blueChipsList");
+      const serverList = (appState && Array.isArray(appState.blueChipsList) && appState.blueChipsList.length > 0)
+        ? appState.blueChipsList
+        : null;
+
+      const myMap = {};
+      if (appState && Array.isArray(appState.myStocks)) {
+        appState.myStocks.forEach(s => { myMap[String(s.ticker).toUpperCase()] = s; });
+      }
+
+      const items = serverList || DEFAULT_CHIPS.map(c => {
+        const owned = myMap[c.ticker];
+        const p = owned ? Number(owned.curPrice) : 0;
+        const diff = (p > 0 && c.target > 0) ? Number((((p - c.target) / c.target) * 100).toFixed(1)) : 0;
+        return {
+          ticker: c.ticker,
+          name: c.name,
+          price: p,
+          target: c.target,
+          diffPct: diff,
+          isBelowTarget: p > 0 && p <= c.target,
+          signal: p > 0 ? ("Цель " + c.target + " ₽ (" + (diff > 0 ? "+" : "") + diff + "%)") : ("Цель: " + c.target + " ₽"),
+          link: "https://www.tbank.ru/invest/stocks/" + c.ticker + "/"
+        };
+      });
+
+      document.getElementById("blueChipsPill").textContent = items.length + " бумаг";
+
+      box.innerHTML = items.map(item => {
+        const owned = myMap[String(item.ticker).toUpperCase()];
+        const priceVal = Number(item.price || item.curPrice) || 0;
+        const ownedBadge = owned ? '<span class="badge badge-teal">В портфеле</span>' : '';
+        const targetBadge = item.isBelowTarget
+          ? '<span class="badge badge-green">НИЖЕ ЦЕЛИ</span>'
+          : '';
+        const rightTop = priceVal > 0 ? formatPrice(priceVal) : "Ожидание цены";
+        const rightSub = esc(item.signal || ("Цель: " + item.target + " ₽"));
+        const subCls = item.isBelowTarget ? "pos" : "neu";
+
+        return '<div class="item-row">' +
+          '<div class="item-main">' +
+            '<div class="item-name">' + esc(item.name) + ' <span class="pill">' + esc(item.ticker) + '</span>' + ownedBadge + targetBadge + '</div>' +
+            '<div class="item-meta">Цель покупки: ' + formatPrice(item.target) + '</div>' +
+            '<a class="link-btn" href="' + esc(item.link) + '" target="_blank" rel="noopener">Открыть ↗</a>' +
+            '<button class="btn-mini-edit" data-edit-ticker="' + esc(item.ticker) + '" data-edit-target="' + Number(item.target) + '">✏️ Цель</button>' +
+          '</div>' +
+          '<div class="item-right">' +
+            '<div class="item-price">' + rightTop + '</div>' +
+            '<div class="item-sub ' + subCls + '">' + rightSub + '</div>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    function renderNews(d) {
+      const box = document.getElementById("newsList");
+      let list = d.newsList || [];
+
+      if (newsFilter === "portfolio") {
+        const myTickers = new Set();
+        (d.myStocks || []).forEach(s => myTickers.add(String(s.ticker).toUpperCase()));
+        (d.watchlist || []).forEach(w => myTickers.add(String(w.ticker).toUpperCase()));
+        list = list.filter(n => n.ticker && myTickers.has(String(n.ticker).toUpperCase()));
+      }
+
+      if (list.length === 0) {
+        box.innerHTML = '<div class="empty-state">Свежих новостей не найдено. Нажмите «Обновить ленту».</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(n => {
+        const vLower = String(n.verdict || "").toLowerCase();
+        let bCls = "badge-teal";
+        if (vLower.includes("позитив") || vLower.includes("покуп")) bCls = "badge-green";
+        else if (vLower.includes("риск") || vLower.includes("негатив") || vLower.includes("прода")) bCls = "badge-red";
+
+        const tBadge = n.ticker ? '<span class="pill">' + esc(n.ticker) + '</span>' : '';
+        return '<div class="item-row">' +
+          '<div class="item-main">' +
+            '<div class="item-meta">' + esc(n.date) + ' ' + tBadge + '</div>' +
+            '<div class="item-name" style="margin-top:4px;">' + esc(n.title) + '</div>' +
+            '<div style="margin-top:5px;"><span class="badge ' + bCls + '" style="margin-left:0;">' + esc(n.verdict) + '</span></div>' +
+            '<a class="link-btn" href="' + esc(n.link) + '" target="_blank" rel="noopener">Читать источник ↗</a>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    function editTargetPrompt(ticker, currentTarget) {
+      const input = window.prompt("Новая целевая цена покупки для " + ticker + " (₽):", String(currentTarget || ""));
+      if (input === null) return;
+      const num = parseFloat(String(input).replace(",", "."));
+      if (isNaN(num) || num <= 0) {
+        alert("Введите корректное число больше 0");
+        return;
+      }
+      showWarn("Сохранение новой цели для " + ticker + "...");
+      callBackendGet({ action: "setTarget", ticker: ticker, target: String(num) })
+        .then(res => {
+          showWarn("");
+          alert(res.message || "Цель обновлена");
+          loadDashboard(true);
         })
-        .catch(function(err) {
-          out.textContent = "❌ Ошибка:\n" + (err && err.message ? err.message : String(err));
-        })
-        .finally(function() {
-          btn.disabled = false;
-          btn.textContent = "Отправить команду в таблицу";
+        .catch(err => {
+          showWarn(err.message || String(err));
         });
     }
 
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return "";
-      var sq = String.fromCharCode(39);
-      return String(str)
-        .split("&").join("&amp;")
-        .split("<").join("&lt;")
-        .split(">").join("&gt;")
-        .split('"').join("&quot;")
-        .split(sq).join("&#039;");
+    function runServerAction(actionName, btnEl, origText) {
+      btnEl.disabled = true;
+      btnEl.textContent = "Выполняется...";
+      const out = document.getElementById("consoleOutput");
+      out.textContent = "Отправка команды: " + actionName + "...";
+
+      callBackendGet({ action: actionName })
+        .then(res => {
+          btnEl.disabled = false;
+          btnEl.textContent = origText;
+          out.textContent = "✅ " + (res.message || JSON.stringify(res));
+          if (res.data) {
+            appState = res.data;
+            renderAll();
+          } else {
+            loadDashboard(true);
+          }
+        })
+        .catch(err => {
+          btnEl.disabled = false;
+          btnEl.textContent = origText;
+          out.textContent = "❌ Ошибка: " + (err.message || String(err));
+        });
     }
 
-    function initApp() {
-      var btnRefresh = document.getElementById("btnRefresh");
-      if (btnRefresh) btnRefresh.addEventListener("click", loadData);
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const tab = btn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
+          const targetSec = document.getElementById("tab-" + tab);
+          if (targetSec) targetSec.classList.add("active");
+        });
+      });
 
-      var navs = document.querySelectorAll(".nav-item");
-      for (var i = 0; i < navs.length; i++) {
-        (function(btn) {
-          btn.addEventListener("click", function() {
-            switchTab(btn.getAttribute("data-tab"));
+      document.getElementById("btnRefreshTop").addEventListener("click", () => loadDashboard(true));
+
+      document.querySelectorAll("#accountChips .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          document.querySelectorAll("#accountChips .chip").forEach(c => c.classList.remove("active"));
+          ch.classList.add("active");
+          selectedAccount = ch.getAttribute("data-acc");
+          renderAssets();
+        });
+      });
+
+      document.getElementById("btnCalcRun").addEventListener("click", runBudgetCalculator);
+      document.querySelectorAll("[data-budget]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("calcBudgetInput").value = btn.getAttribute("data-budget");
+          runBudgetCalculator();
+        });
+      });
+
+      document.getElementById("blueChipsList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-edit-ticker]");
+        if (!btn) return;
+        editTargetPrompt(btn.getAttribute("data-edit-ticker"), btn.getAttribute("data-edit-target"));
+      });
+
+      document.getElementById("btnRefreshNews").addEventListener("click", (e) => {
+        runServerAction("refreshNews", e.currentTarget, "↻ Обновить ленту");
+      });
+
+      document.querySelectorAll("#newsFilterChips .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          document.querySelectorAll("#newsFilterChips .chip").forEach(c => c.classList.remove("active"));
+          ch.classList.add("active");
+          newsFilter = ch.getAttribute("data-nfilter");
+          if (appState) renderNews(appState);
+        });
+      });
+
+      document.getElementById("btnSyncServer").addEventListener("click", (e) => {
+        runServerAction("sync", e.currentTarget, "🔄 Синхр. Т-Инвестиции");
+      });
+      document.getElementById("btnWatchdogServer").addEventListener("click", (e) => {
+        runServerAction("watchdog", e.currentTarget, "🛡️ Запустить Сторож");
+      });
+      document.getElementById("btnFormatServer").addEventListener("click", (e) => {
+        runServerAction("format", e.currentTarget, "✨ Навести красоту в таблице");
+      });
+
+      document.getElementById("btnSendJson").addEventListener("click", () => {
+        const txt = document.getElementById("jsonInput").value.trim();
+        const out = document.getElementById("consoleOutput");
+        if (!txt) {
+          out.textContent = "⚠️ Введите JSON-команду перед отправкой.";
+          return;
+        }
+        out.textContent = "Выполнение JSON-команды...";
+        callBackendGet({ action: "executeJson", cmd: txt })
+          .then(res => {
+            out.textContent = "✅ " + (res.message || JSON.stringify(res));
+            loadDashboard(true);
+          })
+          .catch(err => {
+            out.textContent = "❌ Ошибка: " + (err.message || String(err));
           });
-        })(navs[i]);
-      }
+      });
 
-      var chips = document.querySelectorAll("#accountChips .chip");
-      for (var j = 0; j < chips.length; j++) {
-        (function(chip) {
-          chip.addEventListener("click", function() {
-            setPosFilter(chip.getAttribute("data-filter"));
-          });
-        })(chips[j]);
-      }
-
-      var presets = document.querySelectorAll("[data-preset]");
-      for (var k = 0; k < presets.length; k++) {
-        (function(btn) {
-          btn.addEventListener("click", function() {
-            runPreset(btn.getAttribute("data-preset"));
-          });
-        })(presets[k]);
-      }
-
-      var btnExec = document.getElementById("btnExecJson");
-      if (btnExec) btnExec.addEventListener("click", sendJsonCommand);
-
-      loadData();
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initApp);
-    } else {
-      initApp();
-    }
+      renderBlueChips();
+      loadDashboard(false);
+    });
   </script>
 </body>
 </html>
